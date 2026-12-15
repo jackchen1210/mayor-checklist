@@ -1,5 +1,5 @@
 import json, re, hashlib, pathlib, urllib.parse, subprocess, tempfile, csv, io
-import requests, fitz
+import requests, pymupdf as fitz
 from bs4 import BeautifulSoup
 CITIES="台北市 新北市 桃園市 台中市 台南市 高雄市 基隆市 新竹市 新竹縣 苗栗縣 彰化縣 南投縣 雲林縣 嘉義市 嘉義縣 屏東縣 宜蘭縣 花蓮縣 台東縣 澎湖縣 金門縣 連江縣".split()
 NAMES="蔣萬安 李四川 張善政 何欣純 陳亭妃 賴瑞隆 謝國樑 高虹安 鄭朝方 鍾東錦 陳素月 許淑華 劉建國 王美惠 蔡易餘 周春米 林國漳 游淑貞 吳秀華 陳振中 陳玉珍 王忠銘".split()
@@ -52,11 +52,32 @@ def separate(blocks,name):
     if not selected: return []
     if not plausible(" ".join(b["text"] for b in selected)) and len(norm(name))>1: return []
     return [{"heading_bbox":h,"name_bbox":a,"status":"review_required","blocks":selected,"method":"table_header_geometry"}]
-def layout_probe(p,profile):
-    result={"strategy":profile.get("strategy"),"review_required":True}
+def layout_probe(p,profile,name):
+    result={"strategy":profile.get("strategy"),"review_required":True,"tables":[],"regions":[]}
     try:
         tables=p.find_tables()
-        result["tables"]=[{"bbox":list(t.bbox),"cells":[list(c) for c in t.cells if c]} for t in tables.tables]
+        for table in tables.tables:
+            cells=[]
+            for cell in table.cells:
+                if not cell: continue
+                rect=fitz.Rect(cell)
+                text=p.get_textbox(rect)
+                cells.append({"bbox":list(rect),"text":text})
+            result["tables"].append({"bbox":list(table.bbox),"cells":cells})
+            anchors=[c for c in cells if re.fullmatch(r"\d*"+re.escape(norm(name)),norm(c["text"]))]
+            if len(anchors)!=1: continue
+            # A policy cell must contain its own heading and content, and
+            # overlap the name cell vertically. Ambiguous cells stay unassigned.
+            a=fitz.Rect(anchors[0]["bbox"])
+            policies=[]
+            for cell in cells:
+                b=fitz.Rect(cell["bbox"])
+                t=cell["text"].strip()
+                if b.x0<a.x1 or min(a.y1,b.y1)<=max(a.y0,b.y0): continue
+                if not re.match(r"^政\s*見",t): continue
+                if plausible(re.sub(r"^政\s*見","",t)): policies.append(cell)
+            if len(policies)==1:
+                result["regions"].append({"method":"table_cell","status":"review_required","name_bbox":list(a),"blocks":policies})
     except Exception as e:
         result["table_error"]=str(e)
     result["page_bbox"]=list(p.rect)
@@ -92,7 +113,8 @@ def extract(blob,name,profile=None):
             if not regions and method=="text" and norm(name) in norm(t):
                 lines=[{"bbox":list(line["bbox"]),"text":"".join(s["text"] for s in line["spans"])} for block in p.get_text("dict",flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES)["blocks"] if block["type"]==0 for line in block["lines"]]
                 regions=separate(lines,name)
-            probe=layout_probe(p,profile) if profile and i+1==profile["page"] else None
+            probe=layout_probe(p,profile,name) if profile and i+1==profile["page"] else None
+            if probe and probe["regions"]: regions=probe["regions"]
             pages.append({"page":i+1,"method":method,"name_match":norm(name) in norm(t) or norm(name) in norm(native_text),"policy_heading":"政見" in norm(t),"text_length":len(t),"text":t,"native_text":native_text,"native_blocks":native_blocks,"blocks":blocks,"candidate_regions":regions,"layout_probe":probe,"review_required":True})
     return pages
 def main():
@@ -111,7 +133,9 @@ def main():
             if profile and profile["sha256"]!=row["sha256"]: profile=None
             row["pages"]=extract(blob,name,profile)
             row["name_match"]=any(p["name_match"] for p in row["pages"])
-        except Exception as e: row.update(status="error",error=str(e))
+        except Exception as e:
+            row.update(status="error",error=str(e))
+            print("ERROR",city,type(e).__name__,str(e),flush=True)
         results.append(row)
     pathlib.Path("output").mkdir(exist_ok=True)
     pathlib.Path("output/report.json").write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding="utf-8")
