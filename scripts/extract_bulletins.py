@@ -26,7 +26,7 @@ def download(url):
     return r.content
 def separate(blocks,name):
     # Candidate table headings delimit cells, not the narrow policy label.
-    anchors=[b for b in blocks if norm(b["text"])==norm(name)]
+    anchors=[b for b in blocks if re.fullmatch(r"\d*"+re.escape(norm(name)),norm(b["text"]))]
     headers=[b for b in blocks if all(k in norm(b["text"]) for k in ("姓名","學歷","經歷"))]
     headings=[b for b in blocks if norm(b["text"])=="政見"]
     if len(anchors)!=1: return []
@@ -43,7 +43,8 @@ def separate(blocks,name):
     aligned=[b for b in headings if left<=b["bbox"][0]<right and a[1]<b["bbox"][1]<bottom]
     if not aligned: return []
     h=min(aligned,key=lambda b:b["bbox"][1])["bbox"]
-    selected=[b for b in blocks if b["bbox"][1]>=h[1] and b["bbox"][3]<=bottom and b["bbox"][0]>=left and b["bbox"][2]<=right and norm(b["text"])!="政見"]
+    selected=[b for b in blocks if b["bbox"][1]>=h[1] and b["bbox"][3]<=bottom and b["bbox"][0]>=max(left,a[2]) and b["bbox"][0]<right and b["bbox"][2]<=right+80 and norm(b["text"])!="政見"]
+    selected=[b for b in selected if not any(k in norm(b["text"]) for k in ("出生年月日","候選人聲明","推薦之政黨","基本資料","具結情形"))]
     if not selected: return []
     return [{"heading_bbox":h,"name_bbox":a,"status":"review_required","blocks":selected,"method":"table_header_geometry"}]
 def extract(blob,name):
@@ -66,7 +67,11 @@ def extract(blob,name):
                     t=" ".join(b["text"] for b in blocks)
                 method="ocr"
             # A name match is only a page locator, never proof of column ownership.
-            pages.append({"page":i+1,"method":method,"name_match":norm(name) in norm(t),"policy_heading":"政見" in norm(t),"text_length":len(t),"text":t,"blocks":blocks,"candidate_regions":separate(blocks,name),"review_required":True})
+            regions=separate(blocks,name)
+            if not regions and norm(name) in norm(t):
+                lines=[{"bbox":list(line["bbox"]),"text":"".join(s["text"] for s in line["spans"])} for block in p.get_text("dict",flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES)["blocks"] if block["type"]==0 for line in block["lines"]]
+                regions=separate(lines,name)
+            pages.append({"page":i+1,"method":method,"name_match":norm(name) in norm(t),"policy_heading":"政見" in norm(t),"text_length":len(t),"text":t,"blocks":blocks,"candidate_regions":regions,"review_required":True})
     return pages
 def main():
     r=requests.get(INDEX,timeout=60);r.raise_for_status()
