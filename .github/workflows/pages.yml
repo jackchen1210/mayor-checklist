@@ -2,6 +2,9 @@ name: Deploy Pages
 on:
   push:
     branches: [main]
+    paths:
+      - index.html
+      - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,5 +26,6 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      - run: sleep 15
       - uses: actions/deploy-pages@v4
         id: deployment
