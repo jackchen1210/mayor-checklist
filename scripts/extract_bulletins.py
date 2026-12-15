@@ -52,7 +52,16 @@ def separate(blocks,name):
     if not selected: return []
     if not plausible(" ".join(b["text"] for b in selected)) and len(norm(name))>1: return []
     return [{"heading_bbox":h,"name_bbox":a,"status":"review_required","blocks":selected,"method":"table_header_geometry"}]
-def extract(blob,name):
+def layout_probe(p,profile):
+    result={"strategy":profile.get("strategy"),"review_required":True}
+    try:
+        tables=p.find_tables()
+        result["tables"]=[{"bbox":list(t.bbox),"cells":[list(c) for c in t.cells if c]} for t in tables.tables]
+    except Exception as e:
+        result["table_error"]=str(e)
+    result["page_bbox"]=list(p.rect)
+    return result
+def extract(blob,name,profile=None):
     pages=[]
     with fitz.open(stream=blob,filetype="pdf") as doc:
         for i,p in enumerate(doc):
@@ -83,11 +92,14 @@ def extract(blob,name):
             if not regions and method=="text" and norm(name) in norm(t):
                 lines=[{"bbox":list(line["bbox"]),"text":"".join(s["text"] for s in line["spans"])} for block in p.get_text("dict",flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES)["blocks"] if block["type"]==0 for line in block["lines"]]
                 regions=separate(lines,name)
-            pages.append({"page":i+1,"method":method,"name_match":norm(name) in norm(t) or norm(name) in norm(native_text),"policy_heading":"政見" in norm(t),"text_length":len(t),"text":t,"native_text":native_text,"native_blocks":native_blocks,"blocks":blocks,"candidate_regions":regions,"review_required":True})
+            probe=layout_probe(p,profile) if profile and i+1==profile["page"] else None
+            pages.append({"page":i+1,"method":method,"name_match":norm(name) in norm(t) or norm(name) in norm(native_text),"policy_heading":"政見" in norm(t),"text_length":len(t),"text":t,"native_text":native_text,"native_blocks":native_blocks,"blocks":blocks,"candidate_regions":regions,"layout_probe":probe,"review_required":True})
     return pages
 def main():
     r=requests.get(INDEX,timeout=60);r.raise_for_status()
     links=discover(r.text); results=[]
+    profile_path=pathlib.Path("data/bulletins/layout_profiles.json")
+    profiles={p["city"]:p for p in json.loads(profile_path.read_text(encoding="utf-8"))} if profile_path.exists() else {}
     for city,name in zip(CITIES,NAMES):
         row={"city":city,"expected_name":name,"status":"review_required"}
         try:
@@ -95,7 +107,9 @@ def main():
             if len(urls)!=1: raise ValueError("Missing or ambiguous PDF link")
             url=next(iter(urls));row["source"]=url
             blob=download(url);row["sha256"]=hashlib.sha256(blob).hexdigest()
-            row["pages"]=extract(blob,name)
+            profile=profiles.get(city)
+            if profile and profile["sha256"]!=row["sha256"]: profile=None
+            row["pages"]=extract(blob,name,profile)
             row["name_match"]=any(p["name_match"] for p in row["pages"])
         except Exception as e: row.update(status="error",error=str(e))
         results.append(row)
