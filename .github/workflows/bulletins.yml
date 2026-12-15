@@ -25,6 +25,10 @@ jobs:
       - run: |
           PYTHONPATH=scripts python - <<'PY'
           from extract_bulletins import separate
+          import csv, io
+          raw='text\tconf\n"literal\t90\n'+('字'*140000)+'\t80\n'
+          rows=list(csv.DictReader(io.StringIO(raw),delimiter='\t',quoting=csv.QUOTE_NONE))
+          assert len(rows)==2 and rows[0]['text']=='"literal' and len(rows[1]['text'])==140000
           b=lambda t,x,y: {"text":t,"bbox":[x,y,x+20,y+10]}
           header={"text":"號次·姓名 學歷 經歷","bbox":[0,0,100,10]}
           assert separate([header,b("甲",0,20),b("政見",80,40),b("內容",40,60)],"甲")
