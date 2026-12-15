@@ -88,6 +88,8 @@ def geometry_regression():
     assert candidate_anchor(cells[0]["text"].replace("\\n","\n"),"王忠銘")
     assert candidate_anchor("·王美惠4","王美惠")
     assert not candidate_anchor("支持王美惠","王美惠")
+    assert not candidate_anchor("張善政\n2\n一、軌道齊發，城市再造".replace("\n", " "), "張善政")
+    assert not plausible("")
     assert headed_policy_cells(cells,cells[0],[0,0,400,300])==[cells[2]]
     assert not headed_policy_cells(cells[:1]+cells[2:],cells[0],[0,0,400,300])
 
@@ -127,7 +129,7 @@ def layout_probe(p,profile,name):
                 cell["native_text"]=cell["text"]
                 try:
                     cell["crop_ocr_text"]=crop_cell_ocr(p,cell["bbox"])
-                    cell["crop_ocr_status"]="review_required"  # OCR plausibility is not content verification
+                    cell["crop_ocr_status"]="review_required" if plausible(cell["crop_ocr_text"]) else "implausible"  # not content verification
                 except (subprocess.SubprocessError,OSError,ValueError) as e:
                     cell["crop_ocr_status"]="error"
                     cell["crop_ocr_error"]=str(e)
@@ -193,7 +195,11 @@ def main():
             url=next(iter(urls));row["source"]=url
             blob=download(url);row["sha256"]=hashlib.sha256(blob).hexdigest()
             profile=profiles.get(city)
-            if profile and profile["sha256"]!=row["sha256"]: profile=None
+            if profile and profile["sha256"]!=row["sha256"]:
+                row["layout_profile_status"]="sha256_mismatch"
+                profile=None
+            else:
+                row["layout_profile_status"]="matched" if profile else "missing"
             row["pages"]=extract(blob,name,profile)
             row["name_match"]=any(p["name_match"] for p in row["pages"])
         except Exception as e:
@@ -207,6 +213,7 @@ def main():
         for page in row.get("pages",[]):
             assert "text" in page and "blocks" in page and page["review_required"]
     print("Candidate regions:",sum(len(p["candidate_regions"]) for r in results for p in r.get("pages",[])))
+    print("Cities with plausible clipped OCR:",sum(any(b.get("crop_ocr_status")=="review_required" for p in r.get("pages",[]) for region in p["candidate_regions"] for b in region["blocks"]) for r in results),"/",len(results))
     print("Downloaded:",sum("sha256" in r for r in results),"/",len(results))
     if any(r["status"]=="error" for r in results): raise SystemExit(1)
 if __name__=="__main__": main()
