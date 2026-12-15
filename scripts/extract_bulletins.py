@@ -92,22 +92,27 @@ def extract(blob,name,profile=None):
             native_text=t
             native_blocks=blocks
             if len(re.findall(r"[\u3400-\u9fff]",t))<30 or corrupt(t) or (i==0 and not separate(blocks,name)):
-                with tempfile.TemporaryDirectory() as d:
-                    img=pathlib.Path(d)/"page.png"
-                    p.get_pixmap(dpi=300).save(str(img))
-                    raw=subprocess.check_output(["tesseract",str(img),"stdout","-l","chi_tra+eng","--psm","11","tsv"],text=True,timeout=180)
-                    blocks=[]
-                    grouped={}
-                    for w in csv.DictReader(io.StringIO(raw),delimiter="\t"):
-                        if not w.get("text","").strip(): continue
-                        x,y,ww,hh=[int(w[k])*72/300 for k in ("left","top","width","height")]
-                        key=tuple(w[k] for k in ("block_num","par_num","line_num"))
-                        grouped.setdefault(key,[]).append({"bbox":[x,y,x+ww,y+hh],"text":w["text"],"confidence":float(w["conf"])})
-                    for words in grouped.values():
-                        boxes=[w["bbox"] for w in words]
-                        blocks.append({"bbox":[min(b[0] for b in boxes),min(b[1] for b in boxes),max(b[2] for b in boxes),max(b[3] for b in boxes)],"text":" ".join(w["text"] for w in words),"confidence":sum(w["confidence"] for w in words)/len(words)})
-                    t=" ".join(b["text"] for b in blocks)
-                method="ocr"
+                try:
+                    with tempfile.TemporaryDirectory() as d:
+                        img=pathlib.Path(d)/"page.png"
+                        p.get_pixmap(dpi=300).save(str(img))
+                        raw=subprocess.check_output(["tesseract",str(img),"stdout","-l","chi_tra+eng","--psm","11","tsv"],text=True,timeout=180)
+                        blocks=[]
+                        grouped={}
+                        for w in csv.DictReader(io.StringIO(raw),delimiter="\t"):
+                            if not w.get("text","").strip(): continue
+                            x,y,ww,hh=[int(w[k])*72/300 for k in ("left","top","width","height")]
+                            key=tuple(w[k] for k in ("block_num","par_num","line_num"))
+                            grouped.setdefault(key,[]).append({"bbox":[x,y,x+ww,y+hh],"text":w["text"],"confidence":float(w["conf"])})
+                        for words in grouped.values():
+                            boxes=[w["bbox"] for w in words]
+                            blocks.append({"bbox":[min(b[0] for b in boxes),min(b[1] for b in boxes),max(b[2] for b in boxes),max(b[3] for b in boxes)],"text":" ".join(w["text"] for w in words),"confidence":sum(w["confidence"] for w in words)/len(words)})
+                        t=" ".join(b["text"] for b in blocks)
+                    method="ocr"
+                except (subprocess.TimeoutExpired, subprocess.CalledProcessError, OSError, ValueError) as e:
+                    print("OCR_ERROR",name,i+1,type(e).__name__,str(e),flush=True)
+                    t,blocks,method=native_text,native_blocks,"text_ocr_failed"
+
             # A name match is only a page locator, never proof of column ownership.
             regions=separate(blocks,name)
             if not regions and method=="text" and norm(name) in norm(t):
