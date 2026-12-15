@@ -24,6 +24,10 @@ def download(url):
     if r.status_code!=200 or not r.content.startswith(b"%PDF-"): raise ValueError("Not a PDF")
     if len(r.content)>50_000_000: raise ValueError("PDF too large")
     return r.content
+def corrupt(t):
+    return bool(re.search(r"[\x00-\x08\x0e-\x1f\ufffd\uac00-\ud7af]",t)) or len(re.findall(r"[\u3400-\u4dbf]",t))>max(5,len(t)*0.025)
+def plausible(t):
+    return len(norm(t))>=80 and not corrupt(t) and not any(k in norm(t) for k in ("投票所投票","選舉人圈選","不得攜帶行動電話","候選人聲明","出生年月日"))
 def separate(blocks,name):
     # Candidate table headings delimit cells, not the narrow policy label.
     anchors=[b for b in blocks if re.fullmatch(r"\d*"+re.escape(norm(name)),norm(b["text"]))]
@@ -46,6 +50,7 @@ def separate(blocks,name):
     selected=[b for b in blocks if b["bbox"][1]>=h[1] and b["bbox"][3]<=bottom and b["bbox"][0]>=max(left,a[2]) and b["bbox"][0]<right and b["bbox"][2]<=right+80 and norm(b["text"])!="政見"]
     selected=[b for b in selected if not any(k in norm(b["text"]) for k in ("出生年月日","候選人聲明","推薦之政黨","基本資料","具結情形"))]
     if not selected: return []
+    if not plausible(" ".join(b["text"] for b in selected)) and len(norm(name))>1: return []
     return [{"heading_bbox":h,"name_bbox":a,"status":"review_required","blocks":selected,"method":"table_header_geometry"}]
 def extract(blob,name):
     pages=[]
@@ -54,24 +59,31 @@ def extract(blob,name):
             t=p.get_text(sort=True)
             method="text"
             blocks=[{"bbox":list(b[:4]),"text":b[4]} for b in p.get_text("blocks") if b[6]==0]
-            if len(re.findall(r"[\u3400-\u9fff]",t))<30 or "\ufffd" in t:
+            native_text=t
+            native_blocks=blocks
+            if len(re.findall(r"[\u3400-\u9fff]",t))<30 or corrupt(t) or (i==0 and not separate(blocks,name)):
                 with tempfile.TemporaryDirectory() as d:
                     img=pathlib.Path(d)/"page.png"
                     p.get_pixmap(dpi=300).save(str(img))
                     raw=subprocess.check_output(["tesseract",str(img),"stdout","-l","chi_tra+eng","--psm","11","tsv"],text=True,timeout=180)
                     blocks=[]
+                    grouped={}
                     for w in csv.DictReader(io.StringIO(raw),delimiter="\t"):
                         if not w.get("text","").strip(): continue
                         x,y,ww,hh=[int(w[k])*72/300 for k in ("left","top","width","height")]
-                        blocks.append({"bbox":[x,y,x+ww,y+hh],"text":w["text"],"confidence":float(w["conf"])})
+                        key=tuple(w[k] for k in ("block_num","par_num","line_num"))
+                        grouped.setdefault(key,[]).append({"bbox":[x,y,x+ww,y+hh],"text":w["text"],"confidence":float(w["conf"])})
+                    for words in grouped.values():
+                        boxes=[w["bbox"] for w in words]
+                        blocks.append({"bbox":[min(b[0] for b in boxes),min(b[1] for b in boxes),max(b[2] for b in boxes),max(b[3] for b in boxes)],"text":" ".join(w["text"] for w in words),"confidence":sum(w["confidence"] for w in words)/len(words)})
                     t=" ".join(b["text"] for b in blocks)
                 method="ocr"
             # A name match is only a page locator, never proof of column ownership.
             regions=separate(blocks,name)
-            if not regions and norm(name) in norm(t):
+            if not regions and method=="text" and norm(name) in norm(t):
                 lines=[{"bbox":list(line["bbox"]),"text":"".join(s["text"] for s in line["spans"])} for block in p.get_text("dict",flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES)["blocks"] if block["type"]==0 for line in block["lines"]]
                 regions=separate(lines,name)
-            pages.append({"page":i+1,"method":method,"name_match":norm(name) in norm(t),"policy_heading":"政見" in norm(t),"text_length":len(t),"text":t,"blocks":blocks,"candidate_regions":regions,"review_required":True})
+            pages.append({"page":i+1,"method":method,"name_match":norm(name) in norm(t) or norm(name) in norm(native_text),"policy_heading":"政見" in norm(t),"text_length":len(t),"text":t,"native_text":native_text,"native_blocks":native_blocks,"blocks":blocks,"candidate_regions":regions,"review_required":True})
     return pages
 def main():
     r=requests.get(INDEX,timeout=60);r.raise_for_status()
