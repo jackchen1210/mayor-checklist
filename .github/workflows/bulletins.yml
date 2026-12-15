@@ -26,9 +26,10 @@ jobs:
           PYTHONPATH=scripts python - <<'PY'
           from extract_bulletins import separate
           b=lambda t,x,y: {"text":t,"bbox":[x,y,x+20,y+10]}
-          assert separate([b("甲",0,0),b("政見",0,20),b("內容",0,40)],"甲")
-          assert not separate([b("甲",0,0),b("政見",100,20)],"甲")
-          assert not separate([b("甲",0,0),b("甲",0,10),b("政見",0,20)],"甲")
+          header={"text":"號次·姓名 學歷 經歷","bbox":[0,0,100,10]}
+          assert separate([header,b("甲",0,20),b("政見",80,40),b("內容",40,60)],"甲")
+          assert not separate([header,b("甲",0,20),b("政見",300,40)],"甲")
+          assert not separate([header,b("甲",0,20),b("甲",0,30),b("政見",80,40)],"甲")
           PY
       - run: python scripts/extract_bulletins.py
       - name: Persist review-only data
