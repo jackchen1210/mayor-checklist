@@ -1,4 +1,5 @@
 import json, re, hashlib, pathlib, urllib.parse, subprocess, tempfile, csv, io
+csv.field_size_limit(16 * 1024 * 1024)
 import requests, pymupdf as fitz
 from bs4 import BeautifulSoup
 CITIES="台北市 新北市 桃園市 台中市 台南市 高雄市 基隆市 新竹市 新竹縣 苗栗縣 彰化縣 南投縣 雲林縣 嘉義市 嘉義縣 屏東縣 宜蘭縣 花蓮縣 台東縣 澎湖縣 金門縣 連江縣".split()
@@ -99,7 +100,7 @@ def extract(blob,name,profile=None):
                         raw=subprocess.check_output(["tesseract",str(img),"stdout","-l","chi_tra+eng","--psm","11","tsv"],text=True,timeout=180)
                         blocks=[]
                         grouped={}
-                        for w in csv.DictReader(io.StringIO(raw),delimiter="\t"):
+                        for w in csv.DictReader(io.StringIO(raw),delimiter="\t",quoting=csv.QUOTE_NONE):
                             if not w.get("text","").strip(): continue
                             x,y,ww,hh=[int(w[k])*72/300 for k in ("left","top","width","height")]
                             key=tuple(w[k] for k in ("block_num","par_num","line_num"))
@@ -109,7 +110,7 @@ def extract(blob,name,profile=None):
                             blocks.append({"bbox":[min(b[0] for b in boxes),min(b[1] for b in boxes),max(b[2] for b in boxes),max(b[3] for b in boxes)],"text":" ".join(w["text"] for w in words),"confidence":sum(w["confidence"] for w in words)/len(words)})
                         t=" ".join(b["text"] for b in blocks)
                     method="ocr"
-                except (subprocess.TimeoutExpired, subprocess.CalledProcessError, OSError, ValueError) as e:
+                except (subprocess.TimeoutExpired, subprocess.CalledProcessError, OSError, ValueError, csv.Error) as e:
                     print("OCR_ERROR",name,i+1,type(e).__name__,str(e),flush=True)
                     t,blocks,method=native_text,native_blocks,"text_ocr_failed"
 
