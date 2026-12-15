@@ -6,7 +6,10 @@ on:
       - scripts/extract_bulletins.py
       - .github/workflows/bulletins.yml
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: bulletin-extraction
+  cancel-in-progress: false
 jobs:
   extract:
     runs-on: ubuntu-latest
@@ -19,10 +22,30 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-chi-tra
       - run: pip install pymupdf requests beautifulsoup4
       - run: python -m py_compile scripts/extract_bulletins.py
+      - run: |
+          PYTHONPATH=scripts python - <<'PY'
+          from extract_bulletins import separate
+          b=lambda t,x,y: {"text":t,"bbox":[x,y,x+20,y+10]}
+          assert separate([b("甲",0,0),b("政見",0,20),b("內容",0,40)],"甲")
+          assert not separate([b("甲",0,0),b("政見",100,20)],"甲")
+          assert not separate([b("甲",0,0),b("甲",0,10),b("政見",0,20)],"甲")
+          PY
       - run: python scripts/extract_bulletins.py
+      - name: Persist review-only data
+        run: |
+          mkdir -p data/bulletins
+          cp output/report.json data/bulletins/report.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/bulletins/report.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive bulletin extraction for review"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: bulletin-review
           path: output/
-          retention-days: 7
+          retention-days: 30
