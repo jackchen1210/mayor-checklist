@@ -69,20 +69,21 @@ def layout_probe(p,profile,name):
                 text=p.get_textbox(rect)
                 cells.append({"bbox":list(rect),"text":text})
             result["tables"].append({"bbox":list(table.bbox),"cells":cells})
-            anchors=[c for c in cells if re.fullmatch(r"\d*"+re.escape(norm(name)),norm(c["text"]))]
+            anchors=[c for c in cells if re.fullmatch(r"(?:號次[·・．.]?姓名)?\d*"+re.escape(norm(name))+r"\d*(?:基本資料)?",norm(c["text"]))]
             if len(anchors)!=1: continue
-            # A policy cell must contain its own heading and content, and
-            # overlap the name cell vertically. Ambiguous cells stay unassigned.
             a=fitz.Rect(anchors[0]["bbox"])
             policies=[]
             for cell in cells:
                 b=fitz.Rect(cell["bbox"])
                 t=cell["text"].strip()
-                if b.x0<a.x1 or min(a.y1,b.y1)<=max(a.y0,b.y0): continue
-                if not re.match(r"^政\s*見",t): continue
-                if plausible(re.sub(r"^政\s*見","",t)): policies.append(cell)
+                if b.x0<a.x1-2 or b.y1<=a.y0 or b.y0<a.y0: continue
+                if b.width<0.45*(table.bbox[2]-table.bbox[0]) or b.height<40: continue
+                if not plausible(re.sub(r"^政\s*見","",t)): continue
+                if not re.search(r"(?:^|\n)\s*[一二三四五六七八九十]+[、.．]",t): continue
+                if any(k in norm(t) for k in ("號次姓名","學歷","經歷","基本資料")): continue
+                policies.append(cell)
             if len(policies)==1:
-                result["regions"].append({"method":"table_cell","status":"review_required","name_bbox":list(a),"blocks":policies})
+                result["regions"].append({"method":"table_candidate_panel","status":"review_required","name_bbox":list(a),"blocks":policies})
     except Exception as e:
         result["table_error"]=str(e)
     result["page_bbox"]=list(p.rect)
