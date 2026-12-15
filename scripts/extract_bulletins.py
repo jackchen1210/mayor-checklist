@@ -62,6 +62,35 @@ def crop_cell_ocr(p, bbox):
         img=pathlib.Path(d)/"cell.png"
         p.get_pixmap(dpi=300,clip=rect,alpha=False).save(str(img))
         return subprocess.check_output(["tesseract",str(img),"stdout","-l","chi_tra+eng","--psm","6"],text=True,timeout=90).strip()
+def candidate_anchor(text,name):
+    t=norm(text)
+    t=re.sub(r"號次[·・．.]?姓名|基本資料","",t)
+    return bool(re.fullmatch(r"[·・．.]*\d*"+re.escape(norm(name))+r"\d*",t))
+
+def headed_policy_cells(cells, anchor, table_bbox):
+    # Explicit policy heading plus a contiguous wide body in the same panel.
+    a=fitz.Rect(anchor["bbox"])
+    panel=fitz.Rect(table_bbox)
+    wide=[c for c in cells if abs(c["bbox"][0]-a.x1)<=3
+          and abs(c["bbox"][2]-panel.x1)<=3 and c["bbox"][1]>=a.y0
+          and c["bbox"][3]<=panel.y1+1]
+    heads=[c for c in wide if "政見" in norm(c["text"]) and
+           c["bbox"][3]-c["bbox"][1]<40]
+    bodies=[c for c in wide if c["bbox"][3]-c["bbox"][1]>=40 and
+            any(abs(h["bbox"][3]-c["bbox"][1])<=3 for h in heads)]
+    return bodies if len(bodies)==1 else []
+
+def geometry_regression():
+    cells=[{"bbox":[0,0,100,150],"text":"號次姓名\\n基本資料\\n1\\n王忠銘"},
+           {"bbox":[100,100,400,120],"text":"政見"},
+           {"bbox":[100,120,400,300],"text":"政見"},
+           {"bbox":[400,120,700,300],"text":"其他候選人"}]
+    assert candidate_anchor(cells[0]["text"].replace("\\n","\n"),"王忠銘")
+    assert candidate_anchor("·王美惠4","王美惠")
+    assert not candidate_anchor("支持王美惠","王美惠")
+    assert headed_policy_cells(cells,cells[0],[0,0,400,300])==[cells[2]]
+    assert not headed_policy_cells(cells[:1]+cells[2:],cells[0],[0,0,400,300])
+
 def layout_probe(p,profile,name):
     result={"strategy":profile.get("strategy"),"review_required":True,"tables":[],"regions":[]}
     try:
@@ -78,7 +107,7 @@ def layout_probe(p,profile,name):
                 text=p.get_textbox(rect)
                 cells.append({"bbox":list(rect),"text":text})
             result["tables"].append({"bbox":list(table.bbox),"cells":cells})
-            anchors=[c for c in cells if re.fullmatch(r"(?:號次[·・．.]?姓名)?\d*"+re.escape(norm(name))+r"\d*(?:基本資料)?",norm(c["text"]))]
+            anchors=[c for c in cells if candidate_anchor(c["text"],name)]
             if len(anchors)!=1: continue
             a=fitz.Rect(anchors[0]["bbox"])
             policies=[]
@@ -91,12 +120,14 @@ def layout_probe(p,profile,name):
                 if not re.search(r"(?:^|\n)\s*[一二三四五六七八九十]+[、.．]",t): continue
                 if any(k in norm(t) for k in ("號次姓名","學歷","經歷","基本資料")): continue
                 policies.append(cell)
+            if not policies:
+                policies=headed_policy_cells(cells,anchors[0],table.bbox)
             if len(policies)==1:
                 cell=policies[0]
                 cell["native_text"]=cell["text"]
                 try:
                     cell["crop_ocr_text"]=crop_cell_ocr(p,cell["bbox"])
-                    cell["crop_ocr_status"]="ok" if plausible(cell["crop_ocr_text"]) else "review_required"
+                    cell["crop_ocr_status"]="review_required"  # OCR plausibility is not content verification
                 except (subprocess.SubprocessError,OSError,ValueError) as e:
                     cell["crop_ocr_status"]="error"
                     cell["crop_ocr_error"]=str(e)
@@ -149,6 +180,7 @@ def extract(blob,name,profile=None):
             pages.append({"page":i+1,"method":method,"name_match":norm(name) in norm(t) or norm(name) in norm(native_text),"policy_heading":"政見" in norm(t),"text_length":len(t),"text":t,"native_text":native_text,"native_blocks":native_blocks,"blocks":blocks,"candidate_regions":regions,"layout_probe":probe,"review_required":True})
     return pages
 def main():
+    geometry_regression()
     r=requests.get(INDEX,timeout=60);r.raise_for_status()
     links=discover(r.text); results=[]
     profile_path=pathlib.Path("data/bulletins/layout_profiles.json")
