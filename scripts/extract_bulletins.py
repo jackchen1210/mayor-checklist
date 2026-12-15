@@ -53,6 +53,15 @@ def separate(blocks,name):
     if not selected: return []
     if not plausible(" ".join(b["text"] for b in selected)) and len(norm(name))>1: return []
     return [{"heading_bbox":h,"name_bbox":a,"status":"review_required","blocks":selected,"method":"table_header_geometry"}]
+def crop_cell_ocr(p, bbox):
+    # Clip to the detected cell; never expand into adjacent candidates.
+    rect=fitz.Rect(bbox) & p.rect
+    if rect.is_empty or rect.width<5 or rect.height<5:
+        raise ValueError("Invalid cell rectangle")
+    with tempfile.TemporaryDirectory() as d:
+        img=pathlib.Path(d)/"cell.png"
+        p.get_pixmap(dpi=300,clip=rect,alpha=False).save(str(img))
+        return subprocess.check_output(["tesseract",str(img),"stdout","-l","chi_tra+eng","--psm","6"],text=True,timeout=90).strip()
 def layout_probe(p,profile,name):
     result={"strategy":profile.get("strategy"),"review_required":True,"tables":[],"regions":[]}
     try:
@@ -83,6 +92,14 @@ def layout_probe(p,profile,name):
                 if any(k in norm(t) for k in ("號次姓名","學歷","經歷","基本資料")): continue
                 policies.append(cell)
             if len(policies)==1:
+                cell=policies[0]
+                cell["native_text"]=cell["text"]
+                try:
+                    cell["crop_ocr_text"]=crop_cell_ocr(p,cell["bbox"])
+                    cell["crop_ocr_status"]="ok" if plausible(cell["crop_ocr_text"]) else "review_required"
+                except (subprocess.SubprocessError,OSError,ValueError) as e:
+                    cell["crop_ocr_status"]="error"
+                    cell["crop_ocr_error"]=str(e)
                 result["regions"].append({"method":"table_candidate_panel","status":"review_required","name_bbox":list(a),"blocks":policies})
     except Exception as e:
         result["table_error"]=str(e)
