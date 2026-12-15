@@ -56,7 +56,11 @@ def separate(blocks,name):
 def layout_probe(p,profile,name):
     result={"strategy":profile.get("strategy"),"review_required":True,"tables":[],"regions":[]}
     try:
-        tables=p.find_tables()
+        tables=p.find_tables(use_layout=False)
+        result['detection_strategy']='lines_without_layout_gate'
+        if not tables.tables:
+            tables=p.find_tables(strategy='text',use_layout=False)
+            result['detection_strategy']='text_without_layout_gate'
         for table in tables.tables:
             cells=[]
             for cell in table.cells:
@@ -121,6 +125,9 @@ def extract(blob,name,profile=None):
                 regions=separate(lines,name)
             probe=layout_probe(p,profile,name) if profile and i+1==profile["page"] else None
             if probe and probe["regions"]: regions=probe["regions"]
+            if not regions:
+                regions=separate(native_blocks,name)
+                for region in regions: region["method"]="native_geometry_fallback"
             pages.append({"page":i+1,"method":method,"name_match":norm(name) in norm(t) or norm(name) in norm(native_text),"policy_heading":"政見" in norm(t),"text_length":len(t),"text":t,"native_text":native_text,"native_blocks":native_blocks,"blocks":blocks,"candidate_regions":regions,"layout_probe":probe,"review_required":True})
     return pages
 def main():
