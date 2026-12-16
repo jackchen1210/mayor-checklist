@@ -106,6 +106,15 @@ def geometry_regression():
     probe=layout_probe(Page(),{},"王忠銘")
     assert [a["strategy"] for a in probe["strategy_attempts"]]==["lines","text"]
     assert not probe["regions"]
+    header="block_num\tpar_num\tline_num\tleft\ttop\twidth\theight\tconf\ttext\n"
+    assert parse_ocr_tsv(header+"1\t1\t1\t0\t0\t10\t10\t90\n")==[]
+    assert parse_ocr_tsv(header+"1\t1\t1\t0\t0\t10\t10\t90\t政見\n")[0]["text"]=="政見"
+    try:
+        parse_ocr_tsv(header+"1\t1\t1\tbad\t0\t10\t10\t90\t政見\n")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Malformed OCR coordinates accepted")
 
 def probe_table_strategy(p,name,result,strategy):
     tables=p.find_tables(use_layout=False, **({"strategy":"text"} if strategy=="text" else {}))
@@ -165,6 +174,26 @@ def layout_probe(p,profile,name):
     result["page_bbox"]=list(p.rect)
     return result
 
+def parse_ocr_tsv(raw):
+    grouped={}
+    for w in csv.DictReader(io.StringIO(raw),delimiter="\t",quoting=csv.QUOTE_NONE):
+        text=(w.get("text") or "").strip()
+        if not text: continue
+        try:
+            x,y,ww,hh=[int(w[k])*72/300 for k in ("left","top","width","height")]
+            key=tuple(w[k] for k in ("block_num","par_num","line_num"))
+            confidence=float(w["conf"])
+            if any(k is None or not k.isdigit() for k in key) or min(x,y)<0 or min(ww,hh)<=0 or not 0<=confidence<=100:
+                raise ValueError("Invalid OCR word geometry")
+        except (KeyError,TypeError,ValueError) as e:
+            raise ValueError("Malformed OCR TSV word") from e
+        grouped.setdefault(key,[]).append({"bbox":[x,y,x+ww,y+hh],"text":text,"confidence":confidence})
+    blocks=[]
+    for words in grouped.values():
+        boxes=[w["bbox"] for w in words]
+        blocks.append({"bbox":[min(b[0] for b in boxes),min(b[1] for b in boxes),max(b[2] for b in boxes),max(b[3] for b in boxes)],"text":" ".join(w["text"] for w in words),"confidence":sum(w["confidence"] for w in words)/len(words)})
+    return blocks
+
 def extract(blob,name,profile=None):
     pages=[]
     with fitz.open(stream=blob,filetype="pdf") as doc:
@@ -180,16 +209,7 @@ def extract(blob,name,profile=None):
                         img=pathlib.Path(d)/"page.png"
                         p.get_pixmap(dpi=300).save(str(img))
                         raw=subprocess.check_output(["tesseract",str(img),"stdout","-l","chi_tra+eng","--psm","11","tsv"],text=True,timeout=180)
-                        blocks=[]
-                        grouped={}
-                        for w in csv.DictReader(io.StringIO(raw),delimiter="\t",quoting=csv.QUOTE_NONE):
-                            if not w.get("text","").strip(): continue
-                            x,y,ww,hh=[int(w[k])*72/300 for k in ("left","top","width","height")]
-                            key=tuple(w[k] for k in ("block_num","par_num","line_num"))
-                            grouped.setdefault(key,[]).append({"bbox":[x,y,x+ww,y+hh],"text":w["text"],"confidence":float(w["conf"])})
-                        for words in grouped.values():
-                            boxes=[w["bbox"] for w in words]
-                            blocks.append({"bbox":[min(b[0] for b in boxes),min(b[1] for b in boxes),max(b[2] for b in boxes),max(b[3] for b in boxes)],"text":" ".join(w["text"] for w in words),"confidence":sum(w["confidence"] for w in words)/len(words)})
+                        blocks=parse_ocr_tsv(raw)
                         t=" ".join(b["text"] for b in blocks)
                     method="ocr"
                 except (subprocess.TimeoutExpired, subprocess.CalledProcessError, OSError, ValueError, csv.Error) as e:
