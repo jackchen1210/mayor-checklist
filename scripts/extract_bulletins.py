@@ -93,51 +93,78 @@ def geometry_regression():
     assert headed_policy_cells(cells,cells[0],[0,0,400,300])==[cells[2]]
     assert not headed_policy_cells(cells[:1]+cells[2:],cells[0],[0,0,400,300])
 
+    # A nonempty but unusable line table must not suppress text detection.
+    class EmptyTable:
+        cells=[]
+        bbox=(0,0,400,300)
+    class Tables:
+        tables=[EmptyTable()]
+    class Page:
+        rect=(0,0,400,300)
+        def find_tables(self,**kwargs):
+            return Tables()
+    probe=layout_probe(Page(),{},"王忠銘")
+    assert [a["strategy"] for a in probe["strategy_attempts"]]==["lines","text"]
+    assert not probe["regions"]
+
+def probe_table_strategy(p,name,result,strategy):
+    tables=p.find_tables(use_layout=False, **({"strategy":"text"} if strategy=="text" else {}))
+    result["detection_strategy"]=strategy+"_without_layout_gate"
+    for table in tables.tables:
+        cells=[]
+        for cell in table.cells:
+            if not cell: continue
+            rect=fitz.Rect(cell)
+            text=p.get_textbox(rect)
+            cells.append({"bbox":list(rect),"text":text})
+        result["tables"].append({"bbox":list(table.bbox),"cells":cells})
+        anchors=[c for c in cells if candidate_anchor(c["text"],name)]
+        if len(anchors)!=1: continue
+        a=fitz.Rect(anchors[0]["bbox"])
+        policies=[]
+        for cell in cells:
+            b=fitz.Rect(cell["bbox"])
+            t=cell["text"].strip()
+            if b.x0<a.x1-2 or b.y1<=a.y0 or b.y0<a.y0: continue
+            if b.width<0.45*(table.bbox[2]-table.bbox[0]) or b.height<40: continue
+            if not plausible(re.sub(r"^政\s*見","",t)): continue
+            if not re.search(r"(?:^|\n)\s*[一二三四五六七八九十]+[、.．]",t): continue
+            if any(k in norm(t) for k in ("號次姓名","學歷","經歷","基本資料")): continue
+            policies.append(cell)
+        if not policies:
+            policies=headed_policy_cells(cells,anchors[0],table.bbox)
+        if len(policies)==1:
+            cell=policies[0]
+            cell["native_text"]=cell["text"]
+            try:
+                cell["crop_ocr_text"]=crop_cell_ocr(p,cell["bbox"])
+                cell["crop_ocr_status"]="review_required" if plausible(cell["crop_ocr_text"]) else "implausible"  # not content verification
+            except (subprocess.SubprocessError,OSError,ValueError) as e:
+                cell["crop_ocr_status"]="error"
+                cell["crop_ocr_error"]=str(e)
+            result["regions"].append({"method":"table_candidate_panel","status":"review_required","name_bbox":list(a),"blocks":policies})
+
 def layout_probe(p,profile,name):
-    result={"strategy":profile.get("strategy"),"review_required":True,"tables":[],"regions":[]}
-    try:
-        tables=p.find_tables(use_layout=False)
-        result['detection_strategy']='lines_without_layout_gate'
-        if not tables.tables:
-            tables=p.find_tables(strategy='text',use_layout=False)
-            result['detection_strategy']='text_without_layout_gate'
-        for table in tables.tables:
-            cells=[]
-            for cell in table.cells:
-                if not cell: continue
-                rect=fitz.Rect(cell)
-                text=p.get_textbox(rect)
-                cells.append({"bbox":list(rect),"text":text})
-            result["tables"].append({"bbox":list(table.bbox),"cells":cells})
-            anchors=[c for c in cells if candidate_anchor(c["text"],name)]
-            if len(anchors)!=1: continue
-            a=fitz.Rect(anchors[0]["bbox"])
-            policies=[]
-            for cell in cells:
-                b=fitz.Rect(cell["bbox"])
-                t=cell["text"].strip()
-                if b.x0<a.x1-2 or b.y1<=a.y0 or b.y0<a.y0: continue
-                if b.width<0.45*(table.bbox[2]-table.bbox[0]) or b.height<40: continue
-                if not plausible(re.sub(r"^政\s*見","",t)): continue
-                if not re.search(r"(?:^|\n)\s*[一二三四五六七八九十]+[、.．]",t): continue
-                if any(k in norm(t) for k in ("號次姓名","學歷","經歷","基本資料")): continue
-                policies.append(cell)
-            if not policies:
-                policies=headed_policy_cells(cells,anchors[0],table.bbox)
-            if len(policies)==1:
-                cell=policies[0]
-                cell["native_text"]=cell["text"]
-                try:
-                    cell["crop_ocr_text"]=crop_cell_ocr(p,cell["bbox"])
-                    cell["crop_ocr_status"]="review_required" if plausible(cell["crop_ocr_text"]) else "implausible"  # not content verification
-                except (subprocess.SubprocessError,OSError,ValueError) as e:
-                    cell["crop_ocr_status"]="error"
-                    cell["crop_ocr_error"]=str(e)
-                result["regions"].append({"method":"table_candidate_panel","status":"review_required","name_bbox":list(a),"blocks":policies})
-    except Exception as e:
-        result["table_error"]=str(e)
+    result={"strategy":profile.get("strategy"),"review_required":True,"tables":[],"regions":[],"strategy_attempts":[]}
+    for strategy in ("lines","text"):
+        attempt={"tables":[],"regions":[]}
+        try:
+            probe_table_strategy(p,name,attempt,strategy)
+        except Exception as e:
+            attempt["table_error"]=str(e)
+            attempt["regions"]=[]
+        result["strategy_attempts"].append({"strategy":strategy,"tables":len(attempt["tables"]),"regions":len(attempt["regions"]),"error":attempt.get("table_error")})
+        result["tables"].extend(attempt["tables"])
+        result["detection_strategy"]=strategy+"_without_layout_gate"
+        if len(attempt["regions"])==1:
+            result["regions"]=attempt["regions"]
+            break
+        if len(attempt["regions"])>1:
+            result["table_error"]="ambiguous candidate regions"
+            break
     result["page_bbox"]=list(p.rect)
     return result
+
 def extract(blob,name,profile=None):
     pages=[]
     with fitz.open(stream=blob,filetype="pdf") as doc:
