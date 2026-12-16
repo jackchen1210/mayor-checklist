@@ -5,6 +5,7 @@
     "status": "review_required",
     "source": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/03%E7%9B%B4%E8%BD%84%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E8%87%BA%E5%8C%97%E5%B8%82%E5%B8%82%E9%95%B7.pdf",
     "sha256": "38a0ab1d573283f1906ddab4519aa7d3e90176f340a37d91237bcaf99afb3698",
+    "layout_profile_status": "matched",
     "pages": [
       {
         "page": 1,
@@ -9214,6 +9215,7 @@
     "status": "review_required",
     "source": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/03%E7%9B%B4%E8%BD%84%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E6%96%B0%E5%8C%97%E5%B8%82%E5%B8%82%E9%95%B7.pdf",
     "sha256": "39f1e02e678d0264f5ec0ce7f60113a6b70da1e8cac5ad2ae9f70102f6dd6c2c",
+    "layout_profile_status": "matched",
     "pages": [
       {
         "page": 1,
@@ -15584,6 +15586,7 @@
     "status": "review_required",
     "source": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/03%E7%9B%B4%E8%BD%84%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E6%A1%83%E5%9C%92%E5%B8%82%E5%B8%82%E9%95%B7.pdf",
     "sha256": "3dc70c1ccad4d27b9ba0bb06b4d0100abb14b36b7f83be7e4dced28aa211b865",
+    "layout_profile_status": "matched",
     "pages": [
       {
         "page": 1,
@@ -39872,6 +39875,7 @@
     "status": "review_required",
     "source": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/03%E7%9B%B4%E8%BD%84%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E8%87%BA%E4%B8%AD%E5%B8%82%E5%B8%82%E9%95%B7.pdf",
     "sha256": "efffbbba3889dfa4772f7dd6f843238941dae6b7675c2e9131c4ffc4e5627e45",
+    "layout_profile_status": "matched",
     "pages": [
       {
         "page": 1,
@@ -44018,6 +44022,7 @@
     "status": "review_required",
     "source": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/03%E7%9B%B4%E8%BD%84%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E8%87%BA%E5%8D%97%E5%B8%82%E5%B8%82%E9%95%B7.pdf",
     "sha256": "16aea86fd69dfc635b6fb709619930eff333ef8d6101bd55b906de072080166e",
+    "layout_profile_status": "matched",
     "pages": [
       {
         "page": 1,
@@ -48676,6 +48681,7 @@
     "status": "review_required",
     "source": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/03%E7%9B%B4%E8%BD%84%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E9%AB%98%E9%9B%84%E5%B8%82%E5%B8%82%E9%95%B7.pdf",
     "sha256": "75724eac1ded65fb62a8fd036aaa97f6c73abf15b8bb1482a33dc2cf5ebd1541",
+    "layout_profile_status": "matched",
     "pages": [
       {
         "page": 1,
@@ -54195,6 +54201,7 @@
     "status": "review_required",
     "source": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E5%9F%BA%E9%9A%86%E5%B8%82%E5%B8%82%E9%95%B7.pdf",
     "sha256": "61e9d93725c34c9dc162ede66b0ba87d4db0f82f16f28510946eecde8fb14ac8",
+    "layout_profile_status": "matched",
     "pages": [
       {
         "page": 1,
@@ -61022,6 +61029,7 @@
     "status": "review_required",
     "source": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E6%96%B0%E7%AB%B9%E5%B8%82%E5%B8%82%E9%95%B7.pdf",
     "sha256": "85ec4bbfe359633e3ceeae7e4957d283084631e9e1a212f22bc6e829d2aa3b6d",
+    "layout_profile_status": "matched",
     "pages": [
       {
         "page": 1,
@@ -70668,6 +70676,7 @@
     "status": "review_required",
     "source": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E6%96%B0%E7%AB%B9%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
     "sha256": "49e2f7aff26946f6002139cf578097141776d627c9d73ebf0827fd079242baf6",
+    "layout_profile_status": "matched",
     "pages": [
       {
         "page": 1,
@@ -80825,6 +80834,7 @@
     "status": "review_required",
     "source": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E8%8B%97%E6%A0%97%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
     "sha256": "cc4843740b16d3096041f6dc88f14e34ccde488a984088861a780f02271f9f9e",
+    "layout_profile_status": "matched",
     "pages": [
       {
         "page": 1,
@@ -102127,6 +102137,7 @@
     "status": "review_required",
     "source": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E5%BD%B0%E5%8C%96%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
     "sha256": "2a50d463501b943ba027de26a14532c6f00d0dc191a1a717bf68d64ae3a6f36a",
+    "layout_profile_status": "matched",
     "pages": [
       {
         "page": 1,
@@ -109482,6 +109493,7 @@
     "status": "review_required",
     "source": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E5%8D%97%E6%8A%95%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
     "sha256": "fa2c4ff6bfc1f9ede318c6cdad89ff4dd9be161990259a6c998bab53439bc9e8",
+    "layout_profile_status": "matched",
     "pages": [
       {
         "page": 1,
@@ -113799,6 +113811,7 @@
     "status": "review_required",
     "source": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E9%9B%B2%E6%9E%97%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
     "sha256": "b43b8cee61ea232dd11eb3fb31223d3e001fc57bb40a14e3368d67facebfc961",
+    "layout_profile_status": "matched",
     "pages": [
       {
         "page": 1,
@@ -129105,6 +129118,7 @@
     "status": "review_required",
     "source": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E5%98%89%E7%BE%A9%E5%B8%82%E5%B8%82%E9%95%B7.pdf",
     "sha256": "c3a632373a4b077f24dbc818cc53ea6c3a448475a983f6eaf01f753e5ccad938",
+    "layout_profile_status": "matched",
     "pages": [
       {
         "page": 1,
@@ -139352,6 +139366,7 @@
     "status": "review_required",
     "source": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E5%98%89%E7%BE%A9%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
     "sha256": "87925670e1e0a9a71b74b03be36e556a51ec680e949592f7124b6ba4aaab2aac",
+    "layout_profile_status": "matched",
     "pages": [
       {
         "page": 1,
@@ -166743,6 +166758,7 @@
     "status": "review_required",
     "source": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E5%B1%8F%E6%9D%B1%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
     "sha256": "fcc3df8f080100c817f2290ab29af56d7a1e049b4c9d6052913402280dc5e25a",
+    "layout_profile_status": "matched",
     "pages": [
       {
         "page": 1,
@@ -225581,6 +225597,7 @@
     "status": "review_required",
     "source": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E5%AE%9C%E8%98%AD%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
     "sha256": "f50fc5b56b0af0f1120e0141de46d72678020440daf8ef8359068e41f0346706",
+    "layout_profile_status": "matched",
     "pages": [
       {
         "page": 1,
@@ -237031,6 +237048,7 @@
     "status": "review_required",
     "source": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E8%8A%B1%E8%93%AE%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
     "sha256": "af55fd2e7f1677e277b9f03e3f76b7dee5f3deae5ba2e02b8fca99f45ee6941c",
+    "layout_profile_status": "matched",
     "pages": [
       {
         "page": 1,
@@ -245880,6 +245898,7 @@
     "status": "review_required",
     "source": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E8%87%BA%E6%9D%B1%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
     "sha256": "e1b19112ba2875f32074c94600e0f0f88fc14fc3744fbe30dbb0c39fcd6ddd61",
+    "layout_profile_status": "matched",
     "pages": [
       {
         "page": 1,
@@ -294325,6 +294344,7 @@
     "status": "review_required",
     "source": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E6%BE%8E%E6%B9%96%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
     "sha256": "e69ced25fe3672bbfde0f6566b080ef16b405ad1bb31f98c616775de41a9112e",
+    "layout_profile_status": "matched",
     "pages": [
       {
         "page": 1,
@@ -302611,6 +302631,7 @@
     "status": "review_required",
     "source": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E9%87%91%E9%96%80%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
     "sha256": "ad758ce1debdbb897bfa2f64457f5e7193ff198fad0f00a4db6aed760c7956d1",
+    "layout_profile_status": "matched",
     "pages": [
       {
         "page": 1,
@@ -319363,6 +319384,7 @@
     "status": "review_required",
     "source": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E9%80%A3%E6%B1%9F%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
     "sha256": "1905a2596ef2b29b1806d37033ec85eb77bbbcad03bbf69074d38faa2fa04902",
+    "layout_profile_status": "matched",
     "pages": [
       {
         "page": 1,
