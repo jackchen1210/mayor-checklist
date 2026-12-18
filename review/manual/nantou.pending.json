@@ -1,0 +1,15 @@
+{
+  "city": "南投縣",
+  "candidate": "許淑華",
+  "candidate_number": 1,
+  "page": 1,
+  "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/南投縣縣長.pdf",
+  "raw_text": "福利有感，建設並進\n體貼照護：推動 65 歲健保免費；送藥到府服務貼心上線\n青年安居：開設鄉鎮青年諮詢站、青宅陸續完工，鼓勵夢想南投生根\n觀光建設：優化七大旅遊軸線，打造低碳輕旅行，觀光新亮點接力登場\n運動休閒：陸續啟用親子共融公園、樂活運動館動土\n交通改革：取得南投、草屯、埔里、集集轉運站用地實質進展\n出行便利：佈建全縣「幸福巴士」，完善偏鄉及社區交通服務\n鼓勵發展：首創學生出國獎學金，鼓勵青年拓展國際視野\n科技教育：全面落實班班有大屏、生生有平板\n青農回投：打造農產通路「品味南投」；補助青農返鄉發展",
+  "provenance": "2026-12-17 prior assistant output labelled manual transcription; recovered fragment only; line breaks restored; original user message unavailable",
+  "pdf_sha256": null,
+  "pdf_sha256_status": "unverified",
+  "completeness": "partial",
+  "review_status": "pending",
+  "allow_ocr_overwrite": false,
+  "allow_publish": false
+}
