@@ -1,0 +1,21 @@
+{
+  "city": "屏東縣",
+  "candidate": "周春米",
+  "candidate_number": 2,
+  "source_url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E5%B1%8F%E6%9D%B1%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
+  "pages": [
+    1,
+    2
+  ],
+  "raw_text": null,
+  "pdf_sha256": null,
+  "pdf_sha256_status": "unverified",
+  "completeness": "missing",
+  "review_status": "pending",
+  "allow_ocr_overwrite": false,
+  "allow_publish": false,
+  "observations": [
+    "2026-12-19: indexed page 1 identifies candidate 2 but ends at policy heading; no policy text recovered",
+    "Page 2 direct open failed: URL not accessible; continuation unknown"
+  ]
+}
