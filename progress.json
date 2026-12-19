@@ -168,8 +168,16 @@
   "next": [
     "優先補齊南投、雲林，再處理其餘17縣市。"
   ],
-  "waiting_for_user": false,
-  "blockers": [],
+  "waiting_for_user": true,
+  "blockers": [
+    {
+      "city": "南投縣",
+      "candidate": "許淑華",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/南投縣縣長.pdf",
+      "required": "完整官方PDF或第1頁左側許淑華完整政見欄高解析度截圖",
+      "completion": "前言及三區政見小字均可辨識"
+    }
+  ],
   "notes": [
     "本輪找回此前 progress.json（舊檔為聊天附件，遠端無同名檔）；新增本檔供後續輪次讀取。",
     "保留原有 review/manual/*.pending.json；另存人工整理結果，不以OCR資料覆寫。",
@@ -177,11 +185,11 @@
     "原文完整與人工最終確認分開。彰化與南投使用者文字保存為草稿，雲林圖片有不清楚處，未算入完整原文。"
   ],
   "last_round": {
-    "date": "2026-12-19 15:04 +08:00",
+    "date": "2026-12-19 15:38 +08:00",
     "previous": {
       "total": 22,
-      "complete_transcription": 2,
-      "user_supplied_draft": 2,
+      "complete_transcription": 3,
+      "user_supplied_draft": 1,
       "partial_transcription": 1,
       "not_yet_transcribed": 17,
       "formal_user_accepted": 0
@@ -194,10 +202,8 @@
       "not_yet_transcribed": 17,
       "formal_user_accepted": 0
     },
-    "changed_cities": [
-      "彰化縣"
-    ],
-    "new_transcriptions": 1,
-    "reason": "使用者上傳PDF，AI視覺轉錄補齊前言及十大政見，解除等待。"
+    "changed_cities": [],
+    "new_transcriptions": 0,
+    "reason": "已開啟官方單頁PDF並直接查看頁面影像，政見欄小字不足以可靠逐字轉錄；保留使用者草稿。"
   }
 }
