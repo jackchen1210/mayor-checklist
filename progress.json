@@ -7,8 +7,8 @@
   "review_state": "未進入人工確認；完成全數後再交由使用者",
   "summary": {
     "total": 22,
-    "complete_transcription": 3,
-    "user_supplied_draft": 1,
+    "complete_transcription": 4,
+    "user_supplied_draft": 0,
     "partial_transcription": 1,
     "not_yet_transcribed": 17,
     "formal_user_accepted": 0
@@ -92,16 +92,16 @@
     },
     {
       "city": "南投縣",
-      "status": "user_supplied_draft",
+      "status": "complete_transcription",
       "candidate": "許淑華",
-      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/南投縣縣長.pdf",
+      "source_url": "https://bulletin.cec.gov.tw/01%E9%81%B8%E8%88%89%E5%85%AC%E5%A0%B1/04%E7%B8%A3%E5%B8%82%E9%95%B7/115%E5%B9%B4/%E5%8D%97%E6%8A%95%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
       "pages": [
         1
       ],
-      "file": "review/manual/nantou.user-supplied.json",
-      "commit": "8c5c80c77c4b0a2250325b6b001f04b085f06aa2",
+      "file": "review/manual/nantou.transcribed.json",
+      "commit": "c9e4015b761f70f65224144794f0b7cd2fbad9b6",
       "review_status": "待使用者確認",
-      "gap": "已保存完整使用者提供文字；仍需閱讀公報完整政見欄。"
+      "gap": null
     },
     {
       "city": "雲林縣",
@@ -166,26 +166,20 @@
     }
   ],
   "next": [
-    "優先補齊南投、雲林，再處理其餘17縣市。"
+    "優先使用高解析度公報補齊雲林縣交通段落及完整政見，再處理其餘17縣市。",
+    "沿用桃園、屏東、彰化、南投已整理資料，完成22縣市後一次人工確認。"
   ],
-  "waiting_for_user": true,
-  "blockers": [
-    {
-      "city": "南投縣",
-      "candidate": "許淑華",
-      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/南投縣縣長.pdf",
-      "required": "完整官方PDF或第1頁左側許淑華完整政見欄高解析度截圖",
-      "completion": "前言及三區政見小字均可辨識"
-    }
-  ],
+  "waiting_for_user": false,
+  "blockers": [],
   "notes": [
     "本輪找回此前 progress.json（舊檔為聊天附件，遠端無同名檔）；新增本檔供後續輪次讀取。",
     "保留原有 review/manual/*.pending.json；另存人工整理結果，不以OCR資料覆寫。",
     "不執行SHA256/端到端/CSV一致性/回歸/隔離預覽等驗收；沒有合併main或正式發布。",
-    "原文完整與人工最終確認分開。彰化與南投使用者文字保存為草稿，雲林圖片有不清楚處，未算入完整原文。"
+    "原文完整與人工最終確認分開。彰化與南投使用者文字保存為草稿，雲林圖片有不清楚處，未算入完整原文。",
+    "2026-12-19 南投縣使用者提供完整PDF，從第1頁影像轉錄全部17項及前言。彰化、南投已列為完整原文整理，舊草稿另存。"
   ],
   "last_round": {
-    "date": "2026-12-19 15:38 +08:00",
+    "date": "2026-12-19 17:54 +08:00",
     "previous": {
       "total": 22,
       "complete_transcription": 3,
@@ -196,14 +190,25 @@
     },
     "current": {
       "total": 22,
-      "complete_transcription": 3,
-      "user_supplied_draft": 1,
+      "complete_transcription": 4,
+      "user_supplied_draft": 0,
       "partial_transcription": 1,
       "not_yet_transcribed": 17,
       "formal_user_accepted": 0
     },
-    "changed_cities": [],
-    "new_transcriptions": 0,
-    "reason": "已開啟官方單頁PDF並直接查看頁面影像，政見欄小字不足以可靠逐字轉錄；保留使用者草稿。"
+    "changed_cities": [
+      {
+        "city": "南投縣",
+        "previous": "user_supplied_draft",
+        "current": "complete_transcription",
+        "file": "review/manual/nantou.transcribed.json",
+        "commit": "c9e4015b761f70f65224144794f0b7cd2fbad9b6"
+      }
+    ],
+    "new_transcriptions": 1,
+    "reason": "使用者上傳完整PDF，高解析度影像可辨識前言、3區17項及標語；解除等待狀態。",
+    "blocker_change": "南投來源阻礙已排除。",
+    "completion_rate_previous": 13.6,
+    "completion_rate_current": 18.2
   }
 }
