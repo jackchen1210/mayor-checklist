@@ -7,8 +7,8 @@
   "review_state": "未進入人工確認；完成全數後再交由使用者",
   "summary": {
     "total": 22,
-    "complete_transcription": 2,
-    "user_supplied_draft": 2,
+    "complete_transcription": 3,
+    "user_supplied_draft": 1,
     "partial_transcription": 1,
     "not_yet_transcribed": 17,
     "formal_user_accepted": 0
@@ -79,16 +79,16 @@
     },
     {
       "city": "彰化縣",
-      "status": "user_supplied_draft",
+      "status": "complete_transcription",
       "candidate": "陳素月",
       "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/彰化縣縣長.pdf",
       "pages": [
         1
       ],
-      "file": "review/manual/changhua.user-supplied.json",
-      "commit": "2eb078a5d2106efa96738b6c6b83bc96c55e3ca0",
+      "file": "review/manual/changhua.transcribed.json",
+      "commit": "5c9d399240b54b2336e8132e02d9248a4133538e",
       "review_status": "待使用者確認",
-      "gap": "已保存使用者10項政見，仍需逐頁閱讀公報、補齊原文。"
+      "gap": null
     },
     {
       "city": "南投縣",
@@ -166,20 +166,10 @@
     }
   ],
   "next": [
-    "使用官方新版 eebulletin.cec.gov.tw 目錄及瀏覽器PDF放大閱讀，搜尋工具無法開啟PDF時優先採此方式。",
-    "優先處理彰化、南投、雲林的全文補齊，其次其餘17縣市。",
-    "沿用2縣市已完成整理的稿件，不再等待逐縣市驗收。"
+    "優先補齊南投、雲林，再處理其餘17縣市。"
   ],
-  "waiting_for_user": true,
-  "blockers": [
-    {
-      "city": "彰化縣",
-      "candidate": "陳素月",
-      "source_url": "https://eebulletin.cec.gov.tw/115/09%E5%BD%B0%E5%8C%96%E7%B8%A3/01%E7%B8%A3%E9%95%B7/%E5%BD%B0%E5%8C%96%E7%B8%A3%E7%B8%A3%E9%95%B7.pdf",
-      "required": "完整PDF或第1頁陳素月政見欄高解析度截圖",
-      "completion": "所有政見小字可辨識"
-    }
-  ],
+  "waiting_for_user": false,
+  "blockers": [],
   "notes": [
     "本輪找回此前 progress.json（舊檔為聊天附件，遠端無同名檔）；新增本檔供後續輪次讀取。",
     "保留原有 review/manual/*.pending.json；另存人工整理結果，不以OCR資料覆寫。",
@@ -187,7 +177,7 @@
     "原文完整與人工最終確認分開。彰化與南投使用者文字保存為草稿，雲林圖片有不清楚處，未算入完整原文。"
   ],
   "last_round": {
-    "date": "2026-12-19 14:37 +08:00",
+    "date": "2026-12-19 15:04 +08:00",
     "previous": {
       "total": 22,
       "complete_transcription": 2,
@@ -198,14 +188,16 @@
     },
     "current": {
       "total": 22,
-      "complete_transcription": 2,
-      "user_supplied_draft": 2,
+      "complete_transcription": 3,
+      "user_supplied_draft": 1,
       "partial_transcription": 1,
       "not_yet_transcribed": 17,
       "formal_user_accepted": 0
     },
-    "changed_cities": [],
-    "new_transcriptions": 0,
-    "reason": "彰化官方第1頁影像已取得，但政見小字解析度不足；直接下載DNS失敗，未採搜尋摘要。"
+    "changed_cities": [
+      "彰化縣"
+    ],
+    "new_transcriptions": 1,
+    "reason": "使用者上傳PDF，AI視覺轉錄補齊前言及十大政見，解除等待。"
   }
 }
