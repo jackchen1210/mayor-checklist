@@ -7,10 +7,10 @@
   "review_state": "未進入人工確認；完成全數後再交由使用者",
   "summary": {
     "total": 22,
-    "complete_transcription": 5,
+    "complete_transcription": 6,
     "user_supplied_draft": 0,
     "partial_transcription": 0,
-    "not_yet_transcribed": 17,
+    "not_yet_transcribed": 16,
     "formal_user_accepted": 0
   },
   "city_progress": [
@@ -118,13 +118,16 @@
     },
     {
       "city": "嘉義縣",
-      "status": "not_yet_transcribed",
-      "gap": "官方公報第1頁影像已取得，蔡易餘政見欄位於右上候選人區塊，但內文字體太小；原始PDF下載DNS解析失敗。",
+      "status": "complete_transcription",
+      "gap": null,
       "candidate": "蔡易餘",
       "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/嘉義縣縣長.pdf",
       "pages": [
         1
-      ]
+      ],
+      "file": "review/manual/chiayi-county.transcribed.json",
+      "commit": "ef0e733f48642ed1dfe1e46fcf5758848bd46c48",
+      "review_status": "待使用者確認"
     },
     {
       "city": "屏東縣",
@@ -171,27 +174,20 @@
     }
   ],
   "next": [
-    "取得嘉義縣高解析度公報後進行AI視覺轉錄。"
+    "完成嘉義縣後，優先取得下一個未整理縣市（臺北市）的官方公報，從正確候選人政見欄直接視覺轉錄；如其他未整理縣市已具備清晰公報，優先使用該來源。"
   ],
-  "waiting_for_user": true,
-  "blockers": [
-    {
-      "city": "嘉義縣",
-      "candidate": "蔡易餘",
-      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/嘉義縣縣長.pdf",
-      "required": "完整PDF或第1頁右上2號候選人政見欄高解析度截圖",
-      "reason": "官方公報第1頁影像已取得，蔡易餘政見欄位於右上候選人區塊，但內文字體太小；原始PDF下載DNS解析失敗。"
-    }
-  ],
+  "waiting_for_user": false,
+  "blockers": [],
   "notes": [
     "本輪找回此前 progress.json（舊檔為聊天附件，遠端無同名檔）；新增本檔供後續輪次讀取。",
     "保留原有 review/manual/*.pending.json；另存人工整理結果，不以OCR資料覆寫。",
     "不執行SHA256/端到端/CSV一致性/回歸/隔離預覽等驗收；沒有合併main或正式發布。",
     "原文完整與人工最終確認分開。彰化與南投使用者文字保存為草稿，雲林圖片有不清楚處，未算入完整原文。",
-    "2026-12-19 南投縣使用者提供完整PDF，從第1頁影像轉錄全部17項及前言。彰化、南投已列為完整原文整理，舊草稿另存。"
+    "2026-12-19 南投縣使用者提供完整PDF，從第1頁影像轉錄全部17項及前言。彰化、南投已列為完整原文整理，舊草稿另存。",
+    "2026-12-19 21:28 +08:00 使用者上傳嘉義縣縣長.pdf，直接閱讀第1頁候選人2號蔡易餘政見欄，完成全部7項及標語；另存新檔，未覆寫既有資料，待全數整理後一次人工確認。"
   ],
   "last_round": {
-    "date": "2026-12-19 19:39 +08:00",
+    "date": "2026-12-19 21:28 +08:00",
     "previous": {
       "total": 22,
       "complete_transcription": 5,
@@ -202,17 +198,19 @@
     },
     "current": {
       "total": 22,
-      "complete_transcription": 5,
+      "complete_transcription": 6,
       "user_supplied_draft": 0,
       "partial_transcription": 0,
-      "not_yet_transcribed": 17,
+      "not_yet_transcribed": 16,
       "formal_user_accepted": 0
     },
-    "changed_cities": [],
-    "new_transcriptions": 0,
-    "reason": "官方公報第1頁影像已取得，蔡易餘政見欄位於右上候選人區塊，但內文字體太小；原始PDF下載DNS解析失敗。",
-    "blocker_change": "新增嘉義縣來源阻礙",
+    "changed_cities": [
+      "嘉義縣"
+    ],
+    "new_transcriptions": 1,
+    "reason": "使用者提供清晰官方公報PDF，已完成第1頁右上候選人政見欄全部7項轉錄。",
+    "blocker_change": "解除嘉義縣公報取得及閱讀阻礙",
     "completion_rate_previous": 22.7,
-    "completion_rate_current": 22.7
+    "completion_rate_current": 27.3
   }
 }
