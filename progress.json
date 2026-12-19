@@ -119,7 +119,12 @@
     {
       "city": "嘉義縣",
       "status": "not_yet_transcribed",
-      "gap": "須取得正確候選人的官方公報頁面，人工逐頁轉錄，既有自動擷取資料不得冒充原文。"
+      "gap": "官方公報第1頁影像已取得，蔡易餘政見欄位於右上候選人區塊，但內文字體太小；原始PDF下載DNS解析失敗。",
+      "candidate": "蔡易餘",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/嘉義縣縣長.pdf",
+      "pages": [
+        1
+      ]
     },
     {
       "city": "屏東縣",
@@ -166,10 +171,18 @@
     }
   ],
   "next": [
-    "處理其餘17縣市，優先嘉義縣。"
+    "取得嘉義縣高解析度公報後進行AI視覺轉錄。"
   ],
-  "waiting_for_user": false,
-  "blockers": [],
+  "waiting_for_user": true,
+  "blockers": [
+    {
+      "city": "嘉義縣",
+      "candidate": "蔡易餘",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/嘉義縣縣長.pdf",
+      "required": "完整PDF或第1頁右上2號候選人政見欄高解析度截圖",
+      "reason": "官方公報第1頁影像已取得，蔡易餘政見欄位於右上候選人區塊，但內文字體太小；原始PDF下載DNS解析失敗。"
+    }
+  ],
   "notes": [
     "本輪找回此前 progress.json（舊檔為聊天附件，遠端無同名檔）；新增本檔供後續輪次讀取。",
     "保留原有 review/manual/*.pending.json；另存人工整理結果，不以OCR資料覆寫。",
@@ -178,12 +191,12 @@
     "2026-12-19 南投縣使用者提供完整PDF，從第1頁影像轉錄全部17項及前言。彰化、南投已列為完整原文整理，舊草稿另存。"
   ],
   "last_round": {
-    "date": "2026-12-19 19:00 +08:00",
+    "date": "2026-12-19 19:39 +08:00",
     "previous": {
       "total": 22,
-      "complete_transcription": 4,
+      "complete_transcription": 5,
       "user_supplied_draft": 0,
-      "partial_transcription": 1,
+      "partial_transcription": 0,
       "not_yet_transcribed": 17,
       "formal_user_accepted": 0
     },
@@ -195,13 +208,11 @@
       "not_yet_transcribed": 17,
       "formal_user_accepted": 0
     },
-    "changed_cities": [
-      "雲林縣"
-    ],
-    "new_transcriptions": 1,
-    "reason": "使用者提供PDF，補齊麥寮二字",
-    "blocker_change": "解除雲林來源阻礙",
-    "completion_rate_previous": 18.2,
+    "changed_cities": [],
+    "new_transcriptions": 0,
+    "reason": "官方公報第1頁影像已取得，蔡易餘政見欄位於右上候選人區塊，但內文字體太小；原始PDF下載DNS解析失敗。",
+    "blocker_change": "新增嘉義縣來源阻礙",
+    "completion_rate_previous": 22.7,
     "completion_rate_current": 22.7
   }
 }
