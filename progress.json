@@ -17,7 +17,12 @@
     {
       "city": "臺北市",
       "status": "not_yet_transcribed",
-      "gap": "須取得正確候選人的官方公報頁面，人工逐頁轉錄，既有自動擷取資料不得冒充原文。"
+      "gap": "第1頁左下5號政見欄細字無法完整辨識；原始PDF下載DNS失敗，需使用者提供PDF或清晰截圖。",
+      "candidate": "蔣萬安",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/03直轄市長/115年/臺北市市長.pdf",
+      "pages": [
+        1
+      ]
     },
     {
       "city": "新北市",
@@ -174,10 +179,17 @@
     }
   ],
   "next": [
-    "完成嘉義縣後，優先取得下一個未整理縣市（臺北市）的官方公報，從正確候選人政見欄直接視覺轉錄；如其他未整理縣市已具備清晰公報，優先使用該來源。"
+    "收到臺北市公報後進行AI視覺轉錄。"
   ],
-  "waiting_for_user": false,
-  "blockers": [],
+  "waiting_for_user": true,
+  "blockers": [
+    {
+      "city": "臺北市",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/03直轄市長/115年/臺北市市長.pdf",
+      "reason": "原始PDF下載DNS失敗，網頁截圖解析度不足",
+      "required": "原始PDF或第1頁左下完整政見欄高解析度截圖"
+    }
+  ],
   "notes": [
     "本輪找回此前 progress.json（舊檔為聊天附件，遠端無同名檔）；新增本檔供後續輪次讀取。",
     "保留原有 review/manual/*.pending.json；另存人工整理結果，不以OCR資料覆寫。",
@@ -187,13 +199,13 @@
     "2026-12-19 21:28 +08:00 使用者上傳嘉義縣縣長.pdf，直接閱讀第1頁候選人2號蔡易餘政見欄，完成全部7項及標語；另存新檔，未覆寫既有資料，待全數整理後一次人工確認。"
   ],
   "last_round": {
-    "date": "2026-12-19 21:28 +08:00",
+    "date": "2026-12-19 21:31 +08:00",
     "previous": {
       "total": 22,
-      "complete_transcription": 5,
+      "complete_transcription": 6,
       "user_supplied_draft": 0,
       "partial_transcription": 0,
-      "not_yet_transcribed": 17,
+      "not_yet_transcribed": 16,
       "formal_user_accepted": 0
     },
     "current": {
@@ -205,12 +217,12 @@
       "formal_user_accepted": 0
     },
     "changed_cities": [
-      "嘉義縣"
+      "臺北市"
     ],
-    "new_transcriptions": 1,
-    "reason": "使用者提供清晰官方公報PDF，已完成第1頁右上候選人政見欄全部7項轉錄。",
-    "blocker_change": "解除嘉義縣公報取得及閱讀阻礙",
-    "completion_rate_previous": 22.7,
+    "new_transcriptions": 0,
+    "reason": "確認當選人及公報位置，細字不足以可靠轉錄",
+    "blocker_change": "新增臺北市來源阻礙",
+    "completion_rate_previous": 27.3,
     "completion_rate_current": 27.3
   }
 }
