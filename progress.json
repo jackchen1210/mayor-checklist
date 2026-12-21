@@ -7,10 +7,10 @@
   "review_state": "未進入人工確認；完成全數後再交由使用者",
   "summary": {
     "total": 22,
-    "complete_transcription": 20,
+    "complete_transcription": 21,
     "user_supplied_draft": 0,
     "partial_transcription": 0,
-    "not_yet_transcribed": 2,
+    "not_yet_transcribed": 1,
     "formal_user_accepted": 0
   },
   "city_progress": [
@@ -276,8 +276,16 @@
     },
     {
       "city": "金門縣",
-      "status": "not_yet_transcribed",
-      "gap": "須取得正確候選人的官方公報頁面，人工逐頁轉錄，既有自動擷取資料不得冒充原文。"
+      "status": "complete_transcription",
+      "gap": null,
+      "candidate": "陳玉珍",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/金門縣縣長.pdf",
+      "pages": [
+        1
+      ],
+      "file": "review/manual/kinmen.transcribed.json",
+      "commit": "c1561aecf66e287fd8d522cf9da07860ec1471a3",
+      "review_status": "待使用者確認"
     },
     {
       "city": "連江縣",
@@ -286,7 +294,7 @@
     }
   ],
   "next": [
-    "金門、連江，使用既有公報壓縮檔。"
+    "連江縣王忠銘，使用既有公報壓縮檔。"
   ],
   "waiting_for_user": false,
   "blockers": [],
@@ -310,10 +318,11 @@
     "2026-12-21 13:16 +08:00 宜蘭縣林國漳四大類20項原文整理完成。",
     "2026-12-21 13:16 +08:00 花蓮縣游淑貞十大類原文整理完成。",
     "2026-12-21 13:17 +08:00 臺東縣吳秀華十大類原文整理完成。",
-    "2026-12-21 13:18 +08:00 澎湖縣陳振中十大務實行動原文整理完成。"
+    "2026-12-21 13:18 +08:00 澎湖縣陳振中十大務實行動原文整理完成。",
+    "2026-12-21 13:19 +08:00 金門縣陳玉珍原文整理完成，區分自述成果與未來承諾。"
   ],
   "last_round": {
-    "date": "2026-12-21 13:18 +08:00",
+    "date": "2026-12-21 13:19 +08:00",
     "previous": {
       "total": 22,
       "complete_transcription": 7,
@@ -324,10 +333,10 @@
     },
     "current": {
       "total": 22,
-      "complete_transcription": 20,
+      "complete_transcription": 21,
       "user_supplied_draft": 0,
       "partial_transcription": 0,
-      "not_yet_transcribed": 2,
+      "not_yet_transcribed": 1,
       "formal_user_accepted": 0
     },
     "changed_cities": [
@@ -343,12 +352,13 @@
       "宜蘭縣",
       "花蓮縣",
       "臺東縣",
-      "澎湖縣"
+      "澎湖縣",
+      "金門縣"
     ],
-    "new_transcriptions": 13,
-    "reason": "新北市14項、臺中市26項、臺南市5類、高雄市5類、基隆市14項、新竹市11類、嘉義市8項、新竹縣12類完成、苗栗縣敘述式政見原文完成、宜蘭縣完成、花蓮縣完成、臺東縣完成、澎湖縣完成",
+    "new_transcriptions": 14,
+    "reason": "新北市14項、臺中市26項、臺南市5類、高雄市5類、基隆市14項、新竹市11類、嘉義市8項、新竹縣12類完成、苗栗縣敘述式政見原文完成、宜蘭縣完成、花蓮縣完成、臺東縣完成、澎湖縣完成、金門縣完成",
     "blocker_change": "解除新北市公報阻礙；已取得剩餘15縣市PDF",
     "completion_rate_previous": 31.8,
-    "completion_rate_current": 90.9
+    "completion_rate_current": 95.5
   }
 }
