@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-21",
   "phase": "22_counties_manual_transcription_then_batch_user_review",
   "goal": "先完成全部22縣市政見原文整理，再由使用者一次人工確認",
   "review_branch": "review/manual-evidence-20261218",
@@ -7,22 +7,25 @@
   "review_state": "未進入人工確認；完成全數後再交由使用者",
   "summary": {
     "total": 22,
-    "complete_transcription": 6,
+    "complete_transcription": 7,
     "user_supplied_draft": 0,
     "partial_transcription": 0,
-    "not_yet_transcribed": 16,
+    "not_yet_transcribed": 15,
     "formal_user_accepted": 0
   },
   "city_progress": [
     {
       "city": "臺北市",
-      "status": "not_yet_transcribed",
-      "gap": "第1頁左下5號政見欄細字無法完整辨識；原始PDF下載DNS失敗，需使用者提供PDF或清晰截圖。",
+      "status": "complete_transcription",
+      "gap": null,
       "candidate": "蔣萬安",
       "source_url": "https://bulletin.cec.gov.tw/01選舉公報/03直轄市長/115年/臺北市市長.pdf",
       "pages": [
         1
-      ]
+      ],
+      "file": "review/manual/taipei.transcribed.json",
+      "commit": "ce2f072fef20aa04a85898d2776c0aeca26298cd",
+      "review_status": "待使用者確認"
     },
     {
       "city": "新北市",
@@ -179,27 +182,21 @@
     }
   ],
   "next": [
-    "收到臺北市公報後進行AI視覺轉錄。"
+    "優先使用其他15縣市已取得的清晰官方公報，下一目標新北市；若有其他可讀公報先處理可讀者。"
   ],
-  "waiting_for_user": true,
-  "blockers": [
-    {
-      "city": "臺北市",
-      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/03直轄市長/115年/臺北市市長.pdf",
-      "reason": "原始PDF下載DNS失敗，網頁截圖解析度不足",
-      "required": "原始PDF或第1頁左下完整政見欄高解析度截圖"
-    }
-  ],
+  "waiting_for_user": false,
+  "blockers": [],
   "notes": [
     "本輪找回此前 progress.json（舊檔為聊天附件，遠端無同名檔）；新增本檔供後續輪次讀取。",
     "保留原有 review/manual/*.pending.json；另存人工整理結果，不以OCR資料覆寫。",
     "不執行SHA256/端到端/CSV一致性/回歸/隔離預覽等驗收；沒有合併main或正式發布。",
     "原文完整與人工最終確認分開。彰化與南投使用者文字保存為草稿，雲林圖片有不清楚處，未算入完整原文。",
     "2026-12-19 南投縣使用者提供完整PDF，從第1頁影像轉錄全部17項及前言。彰化、南投已列為完整原文整理，舊草稿另存。",
-    "2026-12-19 21:28 +08:00 使用者上傳嘉義縣縣長.pdf，直接閱讀第1頁候選人2號蔡易餘政見欄，完成全部7項及標語；另存新檔，未覆寫既有資料，待全數整理後一次人工確認。"
+    "2026-12-19 21:28 +08:00 使用者上傳嘉義縣縣長.pdf，直接閱讀第1頁候選人2號蔡易餘政見欄，完成全部7項及標語；另存新檔，未覆寫既有資料，待全數整理後一次人工確認。",
+    "2026-12-21 10:08 +08:00 使用者上傳臺北市市長.pdf，第1頁左下5號候選人全部九類36項完成AI視覺轉錄，另存新檔。"
   ],
   "last_round": {
-    "date": "2026-12-19 21:31 +08:00",
+    "date": "2026-12-21 10:08 +08:00",
     "previous": {
       "total": 22,
       "complete_transcription": 6,
@@ -210,19 +207,19 @@
     },
     "current": {
       "total": 22,
-      "complete_transcription": 6,
+      "complete_transcription": 7,
       "user_supplied_draft": 0,
       "partial_transcription": 0,
-      "not_yet_transcribed": 16,
+      "not_yet_transcribed": 15,
       "formal_user_accepted": 0
     },
     "changed_cities": [
       "臺北市"
     ],
-    "new_transcriptions": 0,
-    "reason": "確認當選人及公報位置，細字不足以可靠轉錄",
-    "blocker_change": "新增臺北市來源阻礙",
+    "new_transcriptions": 1,
+    "reason": "使用者提供高解析PDF，完成臺北市蔣萬安全部九類36條政見。",
+    "blocker_change": "解除臺北市公報取得及閱讀阻礙",
     "completion_rate_previous": 27.3,
-    "completion_rate_current": 27.3
+    "completion_rate_current": 31.8
   }
 }
