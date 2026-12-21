@@ -7,10 +7,10 @@
   "review_state": "未進入人工確認；完成全數後再交由使用者",
   "summary": {
     "total": 22,
-    "complete_transcription": 7,
+    "complete_transcription": 8,
     "user_supplied_draft": 0,
     "partial_transcription": 0,
-    "not_yet_transcribed": 15,
+    "not_yet_transcribed": 14,
     "formal_user_accepted": 0
   },
   "city_progress": [
@@ -29,13 +29,16 @@
     },
     {
       "city": "新北市",
-      "status": "not_yet_transcribed",
-      "gap": "第1頁左下3號政見影像解析度不足，原始PDF下載DNS失敗，需原始PDF或清晰截圖。",
+      "status": "complete_transcription",
+      "gap": null,
       "candidate": "李四川",
       "source_url": "https://bulletin.cec.gov.tw/01選舉公報/03直轄市長/115年/新北市市長.pdf",
       "pages": [
         1
-      ]
+      ],
+      "file": "review/manual/new-taipei.transcribed.json",
+      "commit": "330823dfddf4accfd89e211bb18f82978de51af3",
+      "review_status": "待使用者確認"
     },
     {
       "city": "桃園市",
@@ -187,16 +190,10 @@
     }
   ],
   "next": [
-    "取得新北市清晰公報後繼續連續整理未完成縣市"
+    "立即處理臺中市何欣純，使用已取得的其他15縣市公報壓縮檔。"
   ],
-  "waiting_for_user": true,
-  "blockers": [
-    {
-      "city": "新北市",
-      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/03直轄市長/115年/新北市市長.pdf",
-      "required": "原始PDF或第1頁左下政見高解析截圖"
-    }
-  ],
+  "waiting_for_user": false,
+  "blockers": [],
   "notes": [
     "本輪找回此前 progress.json（舊檔為聊天附件，遠端無同名檔）；新增本檔供後續輪次讀取。",
     "保留原有 review/manual/*.pending.json；另存人工整理結果，不以OCR資料覆寫。",
@@ -204,10 +201,11 @@
     "原文完整與人工最終確認分開。彰化與南投使用者文字保存為草稿，雲林圖片有不清楚處，未算入完整原文。",
     "2026-12-19 南投縣使用者提供完整PDF，從第1頁影像轉錄全部17項及前言。彰化、南投已列為完整原文整理，舊草稿另存。",
     "2026-12-19 21:28 +08:00 使用者上傳嘉義縣縣長.pdf，直接閱讀第1頁候選人2號蔡易餘政見欄，完成全部7項及標語；另存新檔，未覆寫既有資料，待全數整理後一次人工確認。",
-    "2026-12-21 10:08 +08:00 使用者上傳臺北市市長.pdf，第1頁左下5號候選人全部九類36項完成AI視覺轉錄，另存新檔。"
+    "2026-12-21 10:08 +08:00 使用者上傳臺北市市長.pdf，第1頁左下5號候選人全部九類36項完成AI視覺轉錄，另存新檔。",
+    "2026-12-21 13:07 +08:00 取回既有壓縮檔，包含剩餘15縣市PDF；新北市原文14項已完成視覺轉錄，解除阻礙。"
   ],
   "last_round": {
-    "date": "2026-12-21 10:37 +08:00",
+    "date": "2026-12-21 13:07 +08:00",
     "previous": {
       "total": 22,
       "complete_transcription": 7,
@@ -218,17 +216,19 @@
     },
     "current": {
       "total": 22,
-      "complete_transcription": 7,
+      "complete_transcription": 8,
       "user_supplied_draft": 0,
       "partial_transcription": 0,
-      "not_yet_transcribed": 15,
+      "not_yet_transcribed": 14,
       "formal_user_accepted": 0
     },
-    "changed_cities": [],
-    "new_transcriptions": 0,
-    "reason": "第1頁左下3號政見影像解析度不足，原始PDF下載DNS失敗，需原始PDF或清晰截圖。",
-    "blocker_change": "新增新北市閱讀阻礙",
+    "changed_cities": [
+      "新北市"
+    ],
+    "new_transcriptions": 1,
+    "reason": "新北市5大主軸及9大優先全部完成",
+    "blocker_change": "解除新北市公報阻礙；已取得剩餘15縣市PDF",
     "completion_rate_previous": 31.8,
-    "completion_rate_current": 31.8
+    "completion_rate_current": 36.4
   }
 }
