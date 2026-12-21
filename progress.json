@@ -30,7 +30,12 @@
     {
       "city": "新北市",
       "status": "not_yet_transcribed",
-      "gap": "須取得正確候選人的官方公報頁面，人工逐頁轉錄，既有自動擷取資料不得冒充原文。"
+      "gap": "第1頁左下3號政見影像解析度不足，原始PDF下載DNS失敗，需原始PDF或清晰截圖。",
+      "candidate": "李四川",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/03直轄市長/115年/新北市市長.pdf",
+      "pages": [
+        1
+      ]
     },
     {
       "city": "桃園市",
@@ -182,10 +187,16 @@
     }
   ],
   "next": [
-    "優先使用其他15縣市已取得的清晰官方公報，下一目標新北市；若有其他可讀公報先處理可讀者。"
+    "取得新北市清晰公報後繼續連續整理未完成縣市"
   ],
-  "waiting_for_user": false,
-  "blockers": [],
+  "waiting_for_user": true,
+  "blockers": [
+    {
+      "city": "新北市",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/03直轄市長/115年/新北市市長.pdf",
+      "required": "原始PDF或第1頁左下政見高解析截圖"
+    }
+  ],
   "notes": [
     "本輪找回此前 progress.json（舊檔為聊天附件，遠端無同名檔）；新增本檔供後續輪次讀取。",
     "保留原有 review/manual/*.pending.json；另存人工整理結果，不以OCR資料覆寫。",
@@ -196,13 +207,13 @@
     "2026-12-21 10:08 +08:00 使用者上傳臺北市市長.pdf，第1頁左下5號候選人全部九類36項完成AI視覺轉錄，另存新檔。"
   ],
   "last_round": {
-    "date": "2026-12-21 10:08 +08:00",
+    "date": "2026-12-21 10:37 +08:00",
     "previous": {
       "total": 22,
-      "complete_transcription": 6,
+      "complete_transcription": 7,
       "user_supplied_draft": 0,
       "partial_transcription": 0,
-      "not_yet_transcribed": 16,
+      "not_yet_transcribed": 15,
       "formal_user_accepted": 0
     },
     "current": {
@@ -213,13 +224,11 @@
       "not_yet_transcribed": 15,
       "formal_user_accepted": 0
     },
-    "changed_cities": [
-      "臺北市"
-    ],
-    "new_transcriptions": 1,
-    "reason": "使用者提供高解析PDF，完成臺北市蔣萬安全部九類36條政見。",
-    "blocker_change": "解除臺北市公報取得及閱讀阻礙",
-    "completion_rate_previous": 27.3,
+    "changed_cities": [],
+    "new_transcriptions": 0,
+    "reason": "第1頁左下3號政見影像解析度不足，原始PDF下載DNS失敗，需原始PDF或清晰截圖。",
+    "blocker_change": "新增新北市閱讀阻礙",
+    "completion_rate_previous": 31.8,
     "completion_rate_current": 31.8
   }
 }
