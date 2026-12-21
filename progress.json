@@ -7,10 +7,10 @@
   "review_state": "未進入人工確認；完成全數後再交由使用者",
   "summary": {
     "total": 22,
-    "complete_transcription": 17,
+    "complete_transcription": 18,
     "user_supplied_draft": 0,
     "partial_transcription": 0,
-    "not_yet_transcribed": 5,
+    "not_yet_transcribed": 4,
     "formal_user_accepted": 0
   },
   "city_progress": [
@@ -237,8 +237,16 @@
     },
     {
       "city": "花蓮縣",
-      "status": "not_yet_transcribed",
-      "gap": "須取得正確候選人的官方公報頁面，人工逐頁轉錄，既有自動擷取資料不得冒充原文。"
+      "status": "complete_transcription",
+      "gap": null,
+      "candidate": "游淑貞",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/花蓮縣縣長.pdf",
+      "pages": [
+        1
+      ],
+      "file": "review/manual/hualien.transcribed.json",
+      "commit": "ccb7464bfc9d42b957ebda162566a6ee1e965af5",
+      "review_status": "待使用者確認"
     },
     {
       "city": "臺東縣",
@@ -262,7 +270,7 @@
     }
   ],
   "next": [
-    "花蓮縣游淑貞及其他未完成縣市，使用既有公報壓縮檔。"
+    "臺東、澎湖、金門、連江，使用既有公報壓縮檔。"
   ],
   "waiting_for_user": false,
   "blockers": [],
@@ -283,7 +291,8 @@
     "2026-12-21 13:12 +08:00 嘉義市王美惠8項完成AI視覺轉錄。",
     "2026-12-21 13:13 +08:00 新竹縣鄭朝方12類完整視覺轉錄。",
     "2026-12-21 13:13 +08:00 苗栗縣鍾東錦完整敘述式政見已視覺轉錄。",
-    "2026-12-21 13:16 +08:00 宜蘭縣林國漳四大類20項原文整理完成。"
+    "2026-12-21 13:16 +08:00 宜蘭縣林國漳四大類20項原文整理完成。",
+    "2026-12-21 13:16 +08:00 花蓮縣游淑貞十大類原文整理完成。"
   ],
   "last_round": {
     "date": "2026-12-21 13:16 +08:00",
@@ -297,10 +306,10 @@
     },
     "current": {
       "total": 22,
-      "complete_transcription": 17,
+      "complete_transcription": 18,
       "user_supplied_draft": 0,
       "partial_transcription": 0,
-      "not_yet_transcribed": 5,
+      "not_yet_transcribed": 4,
       "formal_user_accepted": 0
     },
     "changed_cities": [
@@ -313,12 +322,13 @@
       "嘉義市",
       "新竹縣",
       "苗栗縣",
-      "宜蘭縣"
+      "宜蘭縣",
+      "花蓮縣"
     ],
-    "new_transcriptions": 10,
-    "reason": "新北市14項、臺中市26項、臺南市5類、高雄市5類、基隆市14項、新竹市11類、嘉義市8項、新竹縣12類完成、苗栗縣敘述式政見原文完成、宜蘭縣完成",
+    "new_transcriptions": 11,
+    "reason": "新北市14項、臺中市26項、臺南市5類、高雄市5類、基隆市14項、新竹市11類、嘉義市8項、新竹縣12類完成、苗栗縣敘述式政見原文完成、宜蘭縣完成、花蓮縣完成",
     "blocker_change": "解除新北市公報阻礙；已取得剩餘15縣市PDF",
     "completion_rate_previous": 31.8,
-    "completion_rate_current": 77.3
+    "completion_rate_current": 81.8
   }
 }
