@@ -1,0 +1,22 @@
+{
+  "city": "連江縣",
+  "candidate": "王忠銘",
+  "candidate_number": 1,
+  "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/連江縣縣長.pdf",
+  "pages": [
+    1
+  ],
+  "raw_text": "一、e化馬祖，打造智慧島嶼。\n二、擴編行政組織、提升為民服務、提高行政效率。\n三、興建離島浮動平台，通暢人貨運輸。\n四、規劃新建「新新臺馬輪」，改善離島交通設計。\n五、修改生育補助辦法，增加人工生育補助費。\n六、擴大酒廠產能，積極推動大陸及國際白酒市場。\n七、觀光遊憩多元行銷，開發南高屏旅遊市場。\n八、推動免費肺癌篩檢。\n九、賡續推動四鄉五島社會住宅，落實居住正義。\n十、續推華信馬高航班星期三加班航線。",
+  "provenance": "2026-12-21 從 other-15-official-bulletins.zip 取得連江縣.pdf，第1頁1號候選人政見欄高解析度畫面直接閱讀轉錄。",
+  "classification": {
+    "reported_achievements": "無明列已完成成果；第九、十項為持續推動承諾。",
+    "future_commitments": [
+      "一至十項"
+    ],
+    "slogans": "無另列"
+  },
+  "completeness": "complete_transcription",
+  "review_status": "待使用者確認",
+  "allow_publish": false,
+  "allow_ocr_overwrite": false
+}
