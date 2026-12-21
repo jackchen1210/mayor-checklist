@@ -7,10 +7,10 @@
   "review_state": "未進入人工確認；完成全數後再交由使用者",
   "summary": {
     "total": 22,
-    "complete_transcription": 12,
+    "complete_transcription": 13,
     "user_supplied_draft": 0,
     "partial_transcription": 0,
-    "not_yet_transcribed": 10,
+    "not_yet_transcribed": 9,
     "formal_user_accepted": 0
   },
   "city_progress": [
@@ -107,8 +107,16 @@
     },
     {
       "city": "新竹市",
-      "status": "not_yet_transcribed",
-      "gap": "須取得正確候選人的官方公報頁面，人工逐頁轉錄，既有自動擷取資料不得冒充原文。"
+      "status": "complete_transcription",
+      "gap": null,
+      "candidate": "高虹安",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/04縣市長/115年/新竹市市長.pdf",
+      "pages": [
+        1
+      ],
+      "file": "review/manual/hsinchu-city.transcribed.json",
+      "commit": "2ea11e2eafac3c0b53e47685c19818ad5680964d",
+      "review_status": "待使用者確認"
     },
     {
       "city": "嘉義市",
@@ -222,7 +230,7 @@
     }
   ],
   "next": [
-    "新竹市高虹安及其他未完成縣市，使用既有公報壓縮檔。"
+    "嘉義市王美惠及其他未完成縣市，使用既有公報壓縮檔。"
   ],
   "waiting_for_user": false,
   "blockers": [],
@@ -238,10 +246,11 @@
     "2026-12-21 13:07 +08:00 臺中市何欣純26項完成AI視覺轉錄。",
     "2026-12-21 13:08 +08:00 臺南市陳亭妃5大類完整公報原文完成AI視覺轉錄，外部AI影片不列入公報原文。",
     "2026-12-21 13:09 +08:00 高雄市賴瑞隆5大類政見完成AI視覺轉錄。",
-    "2026-12-21 13:10 +08:00 基隆市謝國樑3大類14項完成AI視覺轉錄，混合既往成果及承諾另標記。"
+    "2026-12-21 13:10 +08:00 基隆市謝國樑3大類14項完成AI視覺轉錄，混合既往成果及承諾另標記。",
+    "2026-12-21 13:11 +08:00 新竹市高虹安11類完成AI視覺轉錄，原文內既有成果另標記。"
   ],
   "last_round": {
-    "date": "2026-12-21 13:10 +08:00",
+    "date": "2026-12-21 13:11 +08:00",
     "previous": {
       "total": 22,
       "complete_transcription": 7,
@@ -252,10 +261,10 @@
     },
     "current": {
       "total": 22,
-      "complete_transcription": 12,
+      "complete_transcription": 13,
       "user_supplied_draft": 0,
       "partial_transcription": 0,
-      "not_yet_transcribed": 10,
+      "not_yet_transcribed": 9,
       "formal_user_accepted": 0
     },
     "changed_cities": [
@@ -263,12 +272,13 @@
       "臺中市",
       "臺南市",
       "高雄市",
-      "基隆市"
+      "基隆市",
+      "新竹市"
     ],
-    "new_transcriptions": 5,
-    "reason": "新北市14項、臺中市26項、臺南市5類、高雄市5類、基隆市14項完成",
+    "new_transcriptions": 6,
+    "reason": "新北市14項、臺中市26項、臺南市5類、高雄市5類、基隆市14項、新竹市11類完成",
     "blocker_change": "解除新北市公報阻礙；已取得剩餘15縣市PDF",
     "completion_rate_previous": 31.8,
-    "completion_rate_current": 54.5
+    "completion_rate_current": 59.1
   }
 }
