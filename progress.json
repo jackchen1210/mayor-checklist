@@ -7,10 +7,10 @@
   "review_state": "未進入人工確認；完成全數後再交由使用者",
   "summary": {
     "total": 22,
-    "complete_transcription": 9,
+    "complete_transcription": 10,
     "user_supplied_draft": 0,
     "partial_transcription": 0,
-    "not_yet_transcribed": 13,
+    "not_yet_transcribed": 12,
     "formal_user_accepted": 0
   },
   "city_progress": [
@@ -68,8 +68,16 @@
     },
     {
       "city": "臺南市",
-      "status": "not_yet_transcribed",
-      "gap": "須取得正確候選人的官方公報頁面，人工逐頁轉錄，既有自動擷取資料不得冒充原文。"
+      "status": "complete_transcription",
+      "gap": null,
+      "candidate": "陳亭妃",
+      "source_url": "https://bulletin.cec.gov.tw/01選舉公報/03直轄市長/115年/臺南市市長.pdf",
+      "pages": [
+        1
+      ],
+      "file": "review/manual/tainan.transcribed.json",
+      "commit": "505fed65e6a89560d1ba88ab403104c5bc74cca2",
+      "review_status": "待使用者確認"
     },
     {
       "city": "高雄市",
@@ -198,7 +206,7 @@
     }
   ],
   "next": [
-    "立即處理臺南市陳亭妃，使用既有公報壓縮檔。"
+    "立即處理高雄市賴瑞隆，使用既有公報壓縮檔。"
   ],
   "waiting_for_user": false,
   "blockers": [],
@@ -211,10 +219,11 @@
     "2026-12-19 21:28 +08:00 使用者上傳嘉義縣縣長.pdf，直接閱讀第1頁候選人2號蔡易餘政見欄，完成全部7項及標語；另存新檔，未覆寫既有資料，待全數整理後一次人工確認。",
     "2026-12-21 10:08 +08:00 使用者上傳臺北市市長.pdf，第1頁左下5號候選人全部九類36項完成AI視覺轉錄，另存新檔。",
     "2026-12-21 13:07 +08:00 取回既有壓縮檔，包含剩餘15縣市PDF；新北市原文14項已完成視覺轉錄，解除阻礙。",
-    "2026-12-21 13:07 +08:00 臺中市何欣純26項完成AI視覺轉錄。"
+    "2026-12-21 13:07 +08:00 臺中市何欣純26項完成AI視覺轉錄。",
+    "2026-12-21 13:08 +08:00 臺南市陳亭妃5大類完整公報原文完成AI視覺轉錄，外部AI影片不列入公報原文。"
   ],
   "last_round": {
-    "date": "2026-12-21 13:07 +08:00",
+    "date": "2026-12-21 13:08 +08:00",
     "previous": {
       "total": 22,
       "complete_transcription": 7,
@@ -225,20 +234,21 @@
     },
     "current": {
       "total": 22,
-      "complete_transcription": 9,
+      "complete_transcription": 10,
       "user_supplied_draft": 0,
       "partial_transcription": 0,
-      "not_yet_transcribed": 13,
+      "not_yet_transcribed": 12,
       "formal_user_accepted": 0
     },
     "changed_cities": [
       "新北市",
-      "臺中市"
+      "臺中市",
+      "臺南市"
     ],
-    "new_transcriptions": 2,
-    "reason": "新北市14項、臺中市26項完成",
+    "new_transcriptions": 3,
+    "reason": "新北市14項、臺中市26項、臺南市5類完成",
     "blocker_change": "解除新北市公報阻礙；已取得剩餘15縣市PDF",
     "completion_rate_previous": 31.8,
-    "completion_rate_current": 40.9
+    "completion_rate_current": 45.5
   }
 }
