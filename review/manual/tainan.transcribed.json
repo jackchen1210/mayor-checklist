@@ -1,0 +1,27 @@
+{
+  "city": "臺南市",
+  "candidate": "陳亭妃",
+  "candidate_number": 3,
+  "source_url": "https://bulletin.cec.gov.tw/01選舉公報/03直轄市長/115年/臺南市市長.pdf",
+  "pages": [
+    1
+  ],
+  "raw_text": "串連溪南溪北 光榮大台南\n「科技三軸」\n・農業科技\n・半導體與AI科技\n・醫療科技\n「五大觀光軸」\n・大新營觀光軸\n・曾文南科觀光軸\n・濱海藍帶觀光軸\n・大目降觀光軸\n・府城新豐觀光軸\n「交通七彩行」\n・國道四橫三縱\n・鐵路地下化與立體化\n・捷運．輕軌．自行車道．糖鐵五分車\n「四季農漁業」\n・加強農漁業資訊平台\n・強化災損通報SOP\n・連結冷鏈與加工\n・建構行銷通路\n・建立台南品牌\n「福利六都齊」\n全面盤點六都各項社福標準\n台南比不上其他五都\n逐年逐步補足\n\n為了讓大家更清楚了解亭妃的政見，也讓未來的市民能更方便地檢視與監督，\n我們特別改變過去呈現政見的方式。運用AI動畫，直接點出關鍵，\n讓大家用更輕鬆的方式，一次掌握亭妃對台南未來的擘畫。",
+  "provenance": "2026-12-21 從既有 other-15-official-bulletins.zip 取得臺南市.pdf，第1頁左下3號政見欄，直接閱讀4.5倍渲染影像；按上排左中右、下排左中順序，正規化排版及符號。不使用OCR或文字層。",
+  "classification": {
+    "reported_achievements": "無明列過往施政成果。",
+    "future_commitments": [
+      "科技三軸",
+      "五大觀光軸",
+      "交通七彩行",
+      "四季農漁業",
+      "福利六都齊"
+    ],
+    "slogans": "串連溪南溪北 光榮大台南；末段說明政見呈現方式。",
+    "non_policy_graphic_text": "掃描QRcode 進入AI政見影片；只整理公報文字，不納入外部影片內容。"
+  },
+  "completeness": "complete_transcription",
+  "review_status": "待使用者確認",
+  "allow_publish": false,
+  "allow_ocr_overwrite": false
+}
